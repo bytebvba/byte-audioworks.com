@@ -300,13 +300,26 @@ section { padding: var(--section-pad) 0; }
     overflow: hidden;
 }
 
+/* Fixed ticker bar pinned to the bottom of the viewport on the homepage */
+.page-home .clients-strip {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: var(--bg);
+}
+
+/* Space so the footer isn't hidden behind the fixed bar */
+.page-home { padding-bottom: 56px; }
+
 .clients-track {
     display: flex;
     align-items: center;
     gap: var(--sp-xl);
     white-space: nowrap;
     width: max-content;
-    animation: ticker 45s linear infinite;
+    animation: ticker 54s linear infinite;
 }
 
 .clients-strip:hover .clients-track { animation-play-state: paused; }
@@ -317,7 +330,7 @@ section { padding: var(--section-pad) 0; }
     font-weight: 400;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--body-text);
+    color: #878787;
 }
 
 .clients-track .sep {
@@ -545,7 +558,7 @@ section { padding: var(--section-pad) 0; }
 .section-featured-quotes {
     background: var(--bg);
     border-top: 0.5px solid var(--border);
-    padding: 100px 0;
+    padding: var(--section-pad) 0;
 }
 
 .featured-quotes-grid {
@@ -784,18 +797,27 @@ section { padding: var(--section-pad) 0; }
     border-top: 0.5px solid var(--border);
 }
 
-.contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: var(--sp-2xl);
-    align-items: start;
+.section-contact .section-intro { margin-bottom: 0; }
+
+.contact-submit-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-md);
+    padding: 10px 0;
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: var(--sp-xl);
 }
 
-.contact-info { display: flex; flex-direction: column; gap: var(--sp-xl); }
+.contact-submit-cta p {
+    font-size: 14px;
+    color: var(--body-text);
+}
 
-.contact-block { display: flex; flex-direction: column; gap: var(--sp-md); }
-
-.contact-block p { font-size: 15px; }
+.contact-email-note {
+    margin-top: var(--sp-lg);
+}
 
 .contact-email {
     font-size: 15px;
@@ -809,7 +831,8 @@ section { padding: var(--section-pad) 0; }
 .contact-faq-note {
     font-size: 14px;
     color: var(--body-text);
-    margin-bottom: var(--sp-xl);
+    margin-top: var(--sp-sm);
+    margin-bottom: var(--sp-lg);
 }
 
 .contact-faq-note a {
@@ -932,16 +955,12 @@ section { padding: var(--section-pad) 0; }
 
 .footer-email:hover { color: var(--accent); }
 
-/* Anchor offset for fixed nav */
+/* All sections get scroll-margin-top: 0 so that when anchor-scrolled the section
+   top sits behind the fixed nav (72px). The 120px section padding then leaves
+   48px of visible breathing room below the nav bar — matching the Submit page. */
 #hero, #services, #coaching, #about, #references, #prices, #faq, #contact {
-    scroll-margin-top: var(--nav-h);
+    scroll-margin-top: 0;
 }
-
-/* Contact is near the page bottom — at tall viewports the browser can't scroll
-   far enough to honour scroll-margin-top, leaving a dark gap above it.
-   Setting 0 lets the browser maximise scroll distance.
-   The footer spacer below guarantees there's always enough scrollable height. */
-#contact { scroll-margin-top: 0; }
 
 /* Footer scroll-height spacer — keeps #contact reachable at any viewport height.
    Invisible: background matches the footer so it blends in. */
@@ -1044,8 +1063,18 @@ section { padding: var(--section-pad) 0; }
     /* Nav */
     .nav-inner { padding: 0 var(--sp-lg); }
 
-    /* Hero */
-    .hero-ctas { flex-direction: column; align-items: flex-start; }
+    /* Hero — reduce inner padding; flex centering handles the vertical rhythm */
+    .hero-inner { padding-top: var(--sp-lg); padding-bottom: var(--sp-lg); }
+    .hero-ctas  { flex-direction: column; align-items: flex-start; }
+
+    .featured-quote { padding: var(--sp-xl) var(--sp-lg); }
+
+    /* About — tighter gap between stacked blocks */
+    .about-col { gap: var(--sp-lg); }
+
+    /* Coaching testimonials — tighter before the quote grid */
+    .coaching-testimonials              { padding-top: var(--sp-xl); }
+    .coaching-testimonials .section-label { margin-bottom: var(--sp-lg); }
 
     /* Grids → single column */
     .services-grid        { grid-template-columns: 1fr; }
@@ -1053,13 +1082,12 @@ section { padding: var(--section-pad) 0; }
     .coaching-quotes-grid { grid-template-columns: 1fr; }
     .about-layout         { grid-template-columns: 1fr; }
     .about-photo          { aspect-ratio: 4/3; order: -1; }
+    .about-photo img      { object-position: center 20%; }
     .featured-quotes-grid { grid-template-columns: 1fr; }
     .references-grid      { grid-template-columns: 1fr; }
     .prices-grid          { grid-template-columns: 1fr; }
-    .contact-layout       { grid-template-columns: 1fr; }
+    .contact-submit-cta { flex-direction: column; align-items: flex-start; gap: var(--sp-sm); }
     .form-row             { grid-template-columns: 1fr; }
-
-    .featured-quote { padding: var(--sp-xl) var(--sp-lg); }
 
     .footer-top     { flex-direction: column; align-items: flex-start; }
     .footer-bottom  { flex-direction: column; align-items: flex-start; }
@@ -1092,7 +1120,7 @@ section { padding: var(--section-pad) 0; }
 }
 
 .section-submit {
-    padding-top: calc(var(--nav-h) + var(--sp-xl));
+    padding-top: var(--section-pad);
     padding-bottom: var(--section-pad);
     background: var(--bg);
 }
@@ -1294,19 +1322,7 @@ section { padding: var(--section-pad) 0; }
 
 .checkbox-label input[type="checkbox"]:checked {
     border-color: var(--accent);
-    background: var(--surface);
-}
-
-.checkbox-label input[type="checkbox"]:checked::after {
-    content: '';
-    position: absolute;
-    top: 2px;
-    left: 5px;
-    width: 4px;
-    height: 8px;
-    border-right: 1.5px solid var(--accent);
-    border-bottom: 1.5px solid var(--accent);
-    transform: rotate(45deg);
+    background: var(--accent);
 }
 
 .checkbox-label span {
@@ -1346,11 +1362,6 @@ section { padding: var(--section-pad) 0; }
 /* ==========================================================
    SUBMIT PAGE — RESPONSIVE
    ========================================================== */
-@media (max-width: 768px) {
-    .section-submit {
-        padding-top: calc(var(--nav-h) + var(--sp-xs));
-    }
-}
 
 @media (max-width: 480px) {
     .submit-headline { font-size: 28px; }

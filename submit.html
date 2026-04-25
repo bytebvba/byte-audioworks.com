@@ -50,8 +50,7 @@
                         <p class="submit-subtext reveal">Fill in your details below and we'll get back to you within one working day to confirm your order and next steps.</p>
                     </div>
 
-                    <!-- TODO: Replace YOUR_FORM_ID in the action URL with your actual Formspree form ID -->
-                    <form id="submit-form" class="submit-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+                    <form id="submit-form" class="submit-form" action="/api/submit" method="POST" novalidate>
 
                         <!-- PART 1 — PROJECT DETAILS -->
                         <div class="submit-section reveal">
@@ -411,8 +410,8 @@
             try {
                 const res = await fetch(submitForm.action, {
                     method:  'POST',
-                    body:    new FormData(submitForm),
-                    headers: { 'Accept': 'application/json' },
+                    body:    JSON.stringify(Object.fromEntries(new FormData(submitForm))),
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 });
 
                 if (res.ok) {

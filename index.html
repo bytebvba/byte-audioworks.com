@@ -11,7 +11,7 @@
     <link rel="icon" href="brand_assets/BYTE FAVICON 2026.png" type="image/png">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="page-home">
 
     <!-- NAV -->
     <nav id="site-nav" class="nav">
@@ -69,6 +69,11 @@
                 <span>Adrenalize</span><span class="sep">·</span>
                 <span>Sephyx</span><span class="sep">·</span>
                 <span>Be Yourself Music</span><span class="sep">·</span>
+                <span>Holy Priest</span><span class="sep">·</span>
+                <span>The Saints</span><span class="sep">·</span>
+                <span>Dimitri Vegas &amp; Like Mike</span><span class="sep">·</span>
+                <span>Sick &amp; Sound</span><span class="sep">·</span>
+                <span>Sub Zero Project</span><span class="sep">·</span>
                 <!-- duplicate for seamless loop -->
                 <span>Timmy Trumpet</span><span class="sep">·</span>
                 <span>Coone</span><span class="sep">·</span>
@@ -85,6 +90,11 @@
                 <span>Adrenalize</span><span class="sep">·</span>
                 <span>Sephyx</span><span class="sep">·</span>
                 <span>Be Yourself Music</span><span class="sep">·</span>
+                <span>Holy Priest</span><span class="sep">·</span>
+                <span>The Saints</span><span class="sep">·</span>
+                <span>Dimitri Vegas &amp; Like Mike</span><span class="sep">·</span>
+                <span>Sick &amp; Sound</span><span class="sep">·</span>
+                <span>Sub Zero Project</span><span class="sep">·</span>
             </div>
         </div>
 
@@ -101,7 +111,7 @@
                         <h3>More headroom. More punch.</h3>
                         <p>Instead of working from a single stereo file, stem mastering gives us control over the key groups in your track — drums, bass, leads, vocals, effects. The result is a master with more headroom, more punch, and more detail than a standard stereo master can achieve. Includes a feedback round before we start.</p>
                         <p class="service-note">Please zip all your stem files into a single folder before sending — it keeps things organised and ensures nothing gets missed.</p>
-                        <a href="#contact" class="btn card-btn">Get started</a>
+                        <a href="submit.html?service=stem-mastering" class="btn card-btn">Get started</a>
                     </div>
                     <div class="service-card reveal">
                         <p class="card-label">Mixdown</p>
@@ -190,7 +200,7 @@
                 <h2 class="section-headline reveal">Freek has been in your speakers<br>longer than you know.</h2>
                 <div class="about-layout">
                     <div class="about-photo">
-                        <img src="brand_assets/PHOTO FREEK.JPG" alt="Freek — Byte Audioworks">
+                        <img src="brand_assets/PHOTO FREEK V2.png" alt="Freek — Byte Audioworks">
                     </div>
                     <div class="about-col">
                         <div class="about-block reveal">
@@ -455,48 +465,36 @@
                 <h2 class="section-headline reveal">Let's talk.</h2>
                 <p class="section-intro reveal">Whether you have a track ready to go or just a question about what service is right for you, feel free to reach out. You'll hear back from Freek directly, usually within one working day.</p>
                 <p class="contact-faq-note reveal">Before you reach out — your question might already be answered in the <a href="#faq">FAQ</a>.</p>
-                <div class="contact-layout">
-                    <div class="contact-info reveal">
-                        <div class="contact-block">
-                            <p class="section-label">Send a track</p>
-                            <p>Use the form to submit your track along with any notes about the project. The more context you give, the better — reference tracks, genre, label requirements, anything relevant.</p>
-                            <p>Sending tracks for feedback? Please send a full stereo bounce first rather than individual files.</p>
+                <div class="contact-submit-cta reveal">
+                    <p>Looking to submit a track for mastering or mixing?</p>
+                    <a href="submit.html" class="btn">Submit a Track</a>
+                </div>
+                <form id="contact-form" class="contact-form reveal" action="/api/contact" method="POST">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
                         </div>
-                        <div class="contact-block">
-                            <p class="section-label">Coaching &amp; other enquiries</p>
-                            <p>For coaching enquiries, production requests, or anything else, use the contact form or reach out directly.</p>
-                        </div>
-                        <div class="contact-block">
-                            <p class="section-label">Email</p>
-                            <a href="mailto:info@byte-audioworks.com" class="contact-email">info@byte-audioworks.com</a>
+                        <div class="form-field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="your@email.com">
                         </div>
                     </div>
-                    <form id="contact-form" class="contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-                        <div class="form-row">
-                            <div class="form-field">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name">
-                            </div>
-                            <div class="form-field">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" name="email" required autocomplete="email" placeholder="your@email.com">
-                            </div>
-                        </div>
-                        <div class="form-field">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" required placeholder="Mastering enquiry / Coaching / Other">
-                        </div>
-                        <div class="form-field">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project…"></textarea>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-submit">Send message</button>
-                            <p id="form-success" class="form-feedback form-success" hidden>Thanks — we'll be in touch shortly.</p>
-                            <p id="form-error" class="form-feedback form-error" hidden>Something went wrong. Please try again or email us directly.</p>
-                        </div>
-                    </form>
-                </div>
+                    <div class="form-field">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Mastering enquiry / Coaching / Other">
+                    </div>
+                    <div class="form-field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Tell me about your project…"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-submit">Send message</button>
+                        <p id="form-success" class="form-feedback form-success" hidden>Thanks — we'll be in touch shortly.</p>
+                        <p id="form-error" class="form-feedback form-error" hidden>Something went wrong. Please try again or email us directly.</p>
+                    </div>
+                </form>
+                <p class="contact-email-note reveal"><a href="mailto:info@byte-audioworks.com" class="contact-email">info@byte-audioworks.com</a></p>
             </div>
         </section>
 

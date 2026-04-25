@@ -54,7 +54,7 @@ if ('IntersectionObserver' in window) {
 }
 
 
-// CONTACT FORM — async Formspree submit
+// CONTACT FORM — async submit
 const contactForm = document.getElementById('contact-form');
 const formSuccess = document.getElementById('form-success');
 const formError   = document.getElementById('form-error');
@@ -74,8 +74,8 @@ if (contactForm && formSuccess && formError) {
         try {
             const res = await fetch(contactForm.action, {
                 method:  'POST',
-                body:    new FormData(contactForm),
-                headers: { 'Accept': 'application/json' },
+                body:    JSON.stringify(Object.fromEntries(new FormData(contactForm))),
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             });
 
             if (res.ok) {
