@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Your Track — Byte Audioworks</title>
+    <meta name="description" content="Submit your track for mastering, stem mastering or mixdown. Fill in your details and we'll get back to you within one working day.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="brand_assets/BYTE FAVICON 2026.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-submit">
+
+    <!-- NAV -->
+    <nav id="site-nav" class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <img src="brand_assets/BYTE LOGO ONELINE 2026.png" alt="Byte Audioworks" height="38" loading="eager">
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#coaching">Coaching</a></li>
+                <li><a href="index.html#references">References</a></li>
+                <li><a href="index.html#prices">Prices</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="submit.html" class="nav-link-active">Submit a Track</a></li>
+                <li class="nav-item-shop">
+                    <span class="nav-shop-link" data-tooltip="Coming soon">Shop</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="section-submit">
+            <div class="container">
+                <div class="submit-layout">
+
+                    <!-- HEADER -->
+                    <div class="submit-header">
+                        <p class="section-label reveal">Submit Your Track</p>
+                        <h1 class="submit-headline reveal">Let's get to work.</h1>
+                        <p class="submit-subtext reveal">Fill in your details below and we'll get back to you within one working day to confirm your order and next steps.</p>
+                    </div>
+
+                    <!-- TODO: Replace YOUR_FORM_ID in the action URL with your actual Formspree form ID -->
+                    <form id="submit-form" class="submit-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+
+                        <!-- PART 1 — PROJECT DETAILS -->
+                        <div class="submit-section reveal">
+                            <p class="submit-section-label">Part 1 — Project details</p>
+
+                            <div class="form-field">
+                                <label for="service" class="form-label-accent">Service</label>
+                                <select id="service" name="service" required>
+                                    <option value="" disabled selected>Select a service…</option>
+                                    <option value="stem-mastering">Stem Mastering — €150 per track</option>
+                                    <option value="mixdown">Mixdown — Price on request</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="title">Title</label>
+                                <input type="text" id="title" name="title" required placeholder="Track title" autocomplete="off">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="references">Reference tracks <span class="label-optional">optional</span></label>
+                                <input type="text" id="references" name="reference_tracks" placeholder="Any tracks you want us to reference for level, tone or feel" autocomplete="off">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="notes">Notes</label>
+                                <textarea id="notes" name="notes" rows="5" required placeholder="Anything else we should know — label requirements, format preferences, deadline"></textarea>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="file_link">Send your files via</label>
+                                <input type="url" id="file_link" name="file_link" placeholder="Paste your WeTransfer, Dropbox, or file link here" autocomplete="off">
+                                <p class="field-hint">WeTransfer, Dropbox, Google Drive, or any link-based service — we'll download your files from there.</p>
+                            </div>
+                        </div>
+
+                        <!-- PART 2 — BILLING DETAILS -->
+                        <div class="submit-section reveal">
+                            <p class="submit-section-label">Part 2 — Billing details</p>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="first-name">First name</label>
+                                    <input type="text" id="first-name" name="first_name" required autocomplete="given-name" placeholder="First name">
+                                </div>
+                                <div class="form-field">
+                                    <label for="last-name">Last name</label>
+                                    <input type="text" id="last-name" name="last_name" required autocomplete="family-name" placeholder="Last name">
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="submit-email">Email</label>
+                                <input type="email" id="submit-email" name="email" required autocomplete="email" placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="company">Company name <span class="label-optional">optional</span></label>
+                                <input type="text" id="company" name="company" autocomplete="organization" placeholder="Company or label name">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="vat">VAT number <span class="label-optional">optional</span></label>
+                                <input type="text" id="vat" name="vat_number" placeholder="e.g. BE0123456789" autocomplete="off">
+                                <p class="field-hint">EU clients with a valid VAT number will be invoiced excluding VAT</p>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="address1">Address line 1</label>
+                                <input type="text" id="address1" name="address_line1" required autocomplete="address-line1" placeholder="Street and number">
+                            </div>
+
+                            <div class="form-field">
+                                <label for="address2">Address line 2 <span class="label-optional">optional</span></label>
+                                <input type="text" id="address2" name="address_line2" autocomplete="address-line2" placeholder="Apartment, suite, etc.">
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" name="city" required autocomplete="address-level2" placeholder="City">
+                                </div>
+                                <div class="form-field">
+                                    <label for="postal">Postal code</label>
+                                    <input type="text" id="postal" name="postal_code" required autocomplete="postal-code" placeholder="Postal code">
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="country">Country</label>
+                                <select id="country" name="country" required autocomplete="country-name">
+                                    <option value="" disabled selected>Select your country…</option>
+                                    <option>Afghanistan</option>
+                                    <option>Albania</option>
+                                    <option>Algeria</option>
+                                    <option>Andorra</option>
+                                    <option>Angola</option>
+                                    <option>Argentina</option>
+                                    <option>Armenia</option>
+                                    <option>Australia</option>
+                                    <option>Austria</option>
+                                    <option>Azerbaijan</option>
+                                    <option>Bahamas</option>
+                                    <option>Bahrain</option>
+                                    <option>Bangladesh</option>
+                                    <option>Belarus</option>
+                                    <option>Belgium</option>
+                                    <option>Belize</option>
+                                    <option>Benin</option>
+                                    <option>Bhutan</option>
+                                    <option>Bolivia</option>
+                                    <option>Bosnia and Herzegovina</option>
+                                    <option>Botswana</option>
+                                    <option>Brazil</option>
+                                    <option>Brunei</option>
+                                    <option>Bulgaria</option>
+                                    <option>Burkina Faso</option>
+                                    <option>Burundi</option>
+                                    <option>Cambodia</option>
+                                    <option>Cameroon</option>
+                                    <option>Canada</option>
+                                    <option>Central African Republic</option>
+                                    <option>Chad</option>
+                                    <option>Chile</option>
+                                    <option>China</option>
+                                    <option>Colombia</option>
+                                    <option>Comoros</option>
+                                    <option>Congo, Democratic Republic</option>
+                                    <option>Congo, Republic</option>
+                                    <option>Costa Rica</option>
+                                    <option>Croatia</option>
+                                    <option>Cuba</option>
+                                    <option>Cyprus</option>
+                                    <option>Czech Republic</option>
+                                    <option>Denmark</option>
+                                    <option>Djibouti</option>
+                                    <option>Dominican Republic</option>
+                                    <option>Ecuador</option>
+                                    <option>Egypt</option>
+                                    <option>El Salvador</option>
+                                    <option>Eritrea</option>
+                                    <option>Estonia</option>
+                                    <option>Ethiopia</option>
+                                    <option>Fiji</option>
+                                    <option>Finland</option>
+                                    <option>France</option>
+                                    <option>Gabon</option>
+                                    <option>Gambia</option>
+                                    <option>Georgia</option>
+                                    <option>Germany</option>
+                                    <option>Ghana</option>
+                                    <option>Greece</option>
+                                    <option>Guatemala</option>
+                                    <option>Guinea</option>
+                                    <option>Haiti</option>
+                                    <option>Honduras</option>
+                                    <option>Hungary</option>
+                                    <option>Iceland</option>
+                                    <option>India</option>
+                                    <option>Indonesia</option>
+                                    <option>Iran</option>
+                                    <option>Iraq</option>
+                                    <option>Ireland</option>
+                                    <option>Israel</option>
+                                    <option>Italy</option>
+                                    <option>Jamaica</option>
+                                    <option>Japan</option>
+                                    <option>Jordan</option>
+                                    <option>Kazakhstan</option>
+                                    <option>Kenya</option>
+                                    <option>Kosovo</option>
+                                    <option>Kuwait</option>
+                                    <option>Kyrgyzstan</option>
+                                    <option>Laos</option>
+                                    <option>Latvia</option>
+                                    <option>Lebanon</option>
+                                    <option>Liberia</option>
+                                    <option>Libya</option>
+                                    <option>Liechtenstein</option>
+                                    <option>Lithuania</option>
+                                    <option>Luxembourg</option>
+                                    <option>Madagascar</option>
+                                    <option>Malawi</option>
+                                    <option>Malaysia</option>
+                                    <option>Maldives</option>
+                                    <option>Mali</option>
+                                    <option>Malta</option>
+                                    <option>Mauritania</option>
+                                    <option>Mauritius</option>
+                                    <option>Mexico</option>
+                                    <option>Moldova</option>
+                                    <option>Monaco</option>
+                                    <option>Mongolia</option>
+                                    <option>Montenegro</option>
+                                    <option>Morocco</option>
+                                    <option>Mozambique</option>
+                                    <option>Myanmar</option>
+                                    <option>Namibia</option>
+                                    <option>Nepal</option>
+                                    <option>Netherlands</option>
+                                    <option>New Zealand</option>
+                                    <option>Nicaragua</option>
+                                    <option>Niger</option>
+                                    <option>Nigeria</option>
+                                    <option>North Macedonia</option>
+                                    <option>Norway</option>
+                                    <option>Oman</option>
+                                    <option>Pakistan</option>
+                                    <option>Palestine</option>
+                                    <option>Panama</option>
+                                    <option>Papua New Guinea</option>
+                                    <option>Paraguay</option>
+                                    <option>Peru</option>
+                                    <option>Philippines</option>
+                                    <option>Poland</option>
+                                    <option>Portugal</option>
+                                    <option>Qatar</option>
+                                    <option>Romania</option>
+                                    <option>Russia</option>
+                                    <option>Rwanda</option>
+                                    <option>Saudi Arabia</option>
+                                    <option>Senegal</option>
+                                    <option>Serbia</option>
+                                    <option>Sierra Leone</option>
+                                    <option>Singapore</option>
+                                    <option>Slovakia</option>
+                                    <option>Slovenia</option>
+                                    <option>Somalia</option>
+                                    <option>South Africa</option>
+                                    <option>South Korea</option>
+                                    <option>South Sudan</option>
+                                    <option>Spain</option>
+                                    <option>Sri Lanka</option>
+                                    <option>Sudan</option>
+                                    <option>Sweden</option>
+                                    <option>Switzerland</option>
+                                    <option>Syria</option>
+                                    <option>Taiwan</option>
+                                    <option>Tajikistan</option>
+                                    <option>Tanzania</option>
+                                    <option>Thailand</option>
+                                    <option>Togo</option>
+                                    <option>Trinidad and Tobago</option>
+                                    <option>Tunisia</option>
+                                    <option>Turkey</option>
+                                    <option>Turkmenistan</option>
+                                    <option>Uganda</option>
+                                    <option>Ukraine</option>
+                                    <option>United Arab Emirates</option>
+                                    <option>United Kingdom</option>
+                                    <option>United States</option>
+                                    <option>Uruguay</option>
+                                    <option>Uzbekistan</option>
+                                    <option>Venezuela</option>
+                                    <option>Vietnam</option>
+                                    <option>Yemen</option>
+                                    <option>Zambia</option>
+                                    <option>Zimbabwe</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="terms" required>
+                                    <span>I agree to the <a href="#" class="terms-link">terms and conditions</a></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <div class="form-actions submit-actions reveal">
+                            <button type="submit" class="btn btn-submit">Send your request</button>
+                            <p id="submit-success" class="form-feedback form-success" hidden>Thanks, we've received your request. You'll hear from Freek within one working day.</p>
+                            <p id="submit-error" class="form-feedback form-error" hidden>Something went wrong. Please try again or email us directly at <a href="mailto:info@byte-audioworks.com" style="color:inherit;text-decoration:underline;">info@byte-audioworks.com</a>.</p>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a href="index.html" class="footer-logo">
+                    <img src="brand_assets/BYTE LOGO ONELINE 2026.png" alt="Byte Audioworks" height="28" loading="lazy">
+                </a>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="index.html#services">Services</a>
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#coaching">Coaching</a>
+                    <a href="index.html#references">References</a>
+                    <a href="index.html#prices">Prices</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2026 Byte Audioworks. All rights reserved.</p>
+                <a href="mailto:info@byte-audioworks.com" class="footer-email">info@byte-audioworks.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Pre-select service from URL param (e.g. submit.html?service=mastering)
+        (function () {
+            const param = new URLSearchParams(window.location.search).get('service');
+            if (param) {
+                const sel = document.getElementById('service');
+                const opt = sel && sel.querySelector('option[value="' + param + '"]');
+                if (opt) sel.value = param;
+            }
+        })();
+
+        // Submit form — async Formspree, no page reload
+        const submitForm    = document.getElementById('submit-form');
+        const submitSuccess = document.getElementById('submit-success');
+        const submitError   = document.getElementById('submit-error');
+
+        submitForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            let valid = true;
+
+            // Text / email / number / textarea / select fields
+            submitForm.querySelectorAll(
+                'input:not([type="radio"]):not([type="checkbox"])[required], textarea[required], select[required]'
+            ).forEach(function (field) {
+                const ok = field.value.trim() !== '' && field.checkValidity();
+                field.classList.toggle('field-error', !ok);
+                if (!ok) valid = false;
+            });
+
+            // Checkbox
+            const termsBox   = submitForm.querySelector('[name="terms"]');
+            const termsLabel = termsBox.closest('.checkbox-label');
+            termsLabel.classList.toggle('field-error', !termsBox.checked);
+            if (!termsBox.checked) valid = false;
+
+            if (!valid) {
+                const first = submitForm.querySelector('.field-error, .group-error');
+                if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const btn      = submitForm.querySelector('[type="submit"]');
+            const origText = btn.textContent;
+            btn.textContent = 'Sending…';
+            btn.disabled    = true;
+            submitSuccess.hidden = true;
+            submitError.hidden   = true;
+
+            try {
+                const res = await fetch(submitForm.action, {
+                    method:  'POST',
+                    body:    new FormData(submitForm),
+                    headers: { 'Accept': 'application/json' },
+                });
+
+                if (res.ok) {
+                    submitForm.reset();
+                    submitSuccess.hidden = false;
+                    submitSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    submitError.hidden = false;
+                }
+            } catch (_) {
+                submitError.hidden = false;
+            } finally {
+                btn.textContent = origText;
+                btn.disabled    = false;
+            }
+        });
+
+        // Clear error state on interaction
+        submitForm.querySelectorAll('input, textarea, select').forEach(function (el) {
+            el.addEventListener('input',  function () { el.classList.remove('field-error'); });
+            el.addEventListener('change', function () {
+                el.classList.remove('field-error');
+                if (el.type === 'checkbox') {
+                    el.closest('.checkbox-label').classList.remove('field-error');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
