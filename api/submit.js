@@ -56,7 +56,7 @@ async function sendEmail({ to, template_id, variables, reply_to }) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: 'Byte Audioworks <info@byteaudioworks.com>',
+      from: 'Byte Audioworks <info@byte-audioworks.com>',
       to: [to],
       ...(reply_to ? { reply_to } : {}),
       template: { id: template_id, variables },
