@@ -9,11 +9,20 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
-  const variables = { name, email, subject, message };
+  if (req.body && req.body.website) {
+    return res.status(200).json({ ok: true });
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {
+    return res.status(400).json({ error: 'Invalid email' });
+  }
+
+  const variables = clean({ name, email, subject, message });
 
   try {
     await sendEmail({
       to: 'bytebvba@gmail.com',
+      reply_to: email,
       template_id: 'new-message',
       variables,
     });
@@ -31,7 +40,7 @@ export default async function handler(req, res) {
   }
 }
 
-async function sendEmail({ to, template_id, variables }) {
+async function sendEmail({ to, template_id, variables, reply_to }) {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -41,8 +50,8 @@ async function sendEmail({ to, template_id, variables }) {
     body: JSON.stringify({
       from: 'Byte Audioworks <info@byteaudioworks.com>',
       to: [to],
-      template_id,
-      variables,
+      ...(reply_to ? { reply_to } : {}),
+      template: { id: template_id, variables },
     }),
   });
 
@@ -52,4 +61,12 @@ async function sendEmail({ to, template_id, variables }) {
   }
 
   return response.json();
+}
+
+function clean(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    out[k] = typeof v === 'string' ? v.trim().slice(0, 2000) : '';
+  }
+  return out;
 }

@@ -64,8 +64,8 @@
                                 <label for="service" class="form-label-accent">Service</label>
                                 <select id="service" name="service" required>
                                     <option value="" disabled selected>Select a service…</option>
-                                    <option value="stem-mastering">Stem Mastering — €150 per track</option>
-                                    <option value="mixdown">Mixdown — Price on request</option>
+                                    <option value="Stem Mastering" data-slug="stem-mastering">Stem Mastering — €150 per track</option>
+                                    <option value="Mixdown" data-slug="mixdown">Mixdown — Price on request</option>
                                 </select>
                             </div>
 
@@ -368,8 +368,8 @@
             const param = new URLSearchParams(window.location.search).get('service');
             if (param) {
                 const sel = document.getElementById('service');
-                const opt = sel && sel.querySelector('option[value="' + param + '"]');
-                if (opt) sel.value = param;
+                const opt = sel && sel.querySelector('option[data-slug="' + param + '"]');
+                if (opt) sel.value = opt.value;
             }
         })();
 
