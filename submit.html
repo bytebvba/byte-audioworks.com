@@ -30,8 +30,11 @@
                 <li><a href="index.html#prices">Prices</a></li>
                 <li><a href="index.html#contact">Contact</a></li>
                 <li><a href="submit.html" class="nav-link-active">Submit a Track</a></li>
-                <li class="nav-item-shop">
-                    <span class="nav-shop-link" data-tooltip="Coming soon">Shop</span>
+                <li class="nav-item-soon nav-item-soon--sep">
+                    <span class="nav-soon-link" data-tooltip="Coming soon">Course</span>
+                </li>
+                <li class="nav-item-soon">
+                    <span class="nav-soon-link" data-tooltip="Coming soon">Shop</span>
                 </li>
             </ul>
         </div>
@@ -51,6 +54,7 @@
                     </div>
 
                     <form id="submit-form" class="submit-form" action="/api/submit" method="POST" novalidate>
+                    <div aria-hidden="true" style="position:absolute;left:-9999px;"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
                         <!-- PART 1 — PROJECT DETAILS -->
                         <div class="submit-section reveal">

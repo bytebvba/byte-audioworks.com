@@ -194,7 +194,7 @@ section { padding: var(--section-pad) 0; }
 }
 
 .nav-links a,
-.nav-shop-link {
+.nav-soon-link {
     font-family: var(--font-body);
     font-size: 13px;
     font-weight: 400;
@@ -206,15 +206,21 @@ section { padding: var(--section-pad) 0; }
 
 .nav-links a:hover { color: var(--accent); }
 
-/* Shop placeholder */
-.nav-item-shop { position: relative; }
+/* Coming-soon nav items (Course, Shop) */
+.nav-item-soon { position: relative; }
 
-.nav-shop-link {
-    opacity: 0.4;
-    cursor: default;
+.nav-item-soon--sep {
+    padding-left: 12px;
+    border-left: 0.5px solid var(--border);
 }
 
-.nav-shop-link::after {
+.nav-soon-link {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+
+.nav-soon-link::after {
     content: attr(data-tooltip);
     position: absolute;
     bottom: calc(100% + 8px);
@@ -233,7 +239,7 @@ section { padding: var(--section-pad) 0; }
     transition: opacity 0.2s ease;
 }
 
-.nav-item-shop:hover .nav-shop-link::after { opacity: 1; }
+.nav-item-soon:hover .nav-soon-link::after { opacity: 1; }
 
 /* Hamburger */
 .nav-toggle {
@@ -352,7 +358,7 @@ section { padding: var(--section-pad) 0; }
 .services-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
+    column-gap: 1px;
     background-color: var(--border);
     border: 1px solid var(--border);
 }
@@ -360,24 +366,25 @@ section { padding: var(--section-pad) 0; }
 .service-card {
     background: var(--surface);
     padding: var(--sp-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-md);
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    align-items: start;
     position: relative;
     transition: background 0.2s ease;
+    border-bottom: 1px solid var(--border);
 }
 
 .service-card:hover { background: #201f28; }
 
-.service-card h3 { margin: 0; }
+.service-card h3 { margin: 0; margin-top: var(--sp-md); }
 
-.service-card > p { font-size: 15px; flex: 1; }
+.service-card > p:not(.card-label) { font-size: 15px; margin-top: var(--sp-md); }
 
 .service-note {
     font-size: 13px;
     color: var(--body-text);
     font-style: italic;
-    flex: 0 !important;
 }
 
 .card-badge {
@@ -395,6 +402,11 @@ section { padding: var(--section-pad) 0; }
 }
 
 .card-btn { align-self: flex-start; margin-top: auto; }
+
+.service-card .card-btn { align-self: start; margin-top: var(--sp-md); grid-row: 5; }
+
+/* Remove bottom border from last-row service cards */
+.services-grid > :nth-last-child(-n+2) { border-bottom: none; }
 
 /* ==========================================================
    COACHING
@@ -649,7 +661,7 @@ section { padding: var(--section-pad) 0; }
 .prices-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
+    column-gap: 1px;
     background-color: var(--border);
     border: 1px solid var(--border);
     margin-bottom: var(--sp-lg);
@@ -658,17 +670,19 @@ section { padding: var(--section-pad) 0; }
 .price-card {
     background: var(--bg);
     padding: var(--sp-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-md);
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    align-items: start;
     position: relative;
+    border-bottom: 1px solid var(--border);
 }
 
 .price-card--featured { background: #0f0e14; }
 
 .price-amount {
     font-family: var(--font-display);
-    font-size: 38px;
+    font-size: 30px;
     font-weight: 700;
     color: var(--white);
     letter-spacing: 0.02em;
@@ -683,15 +697,15 @@ section { padding: var(--section-pad) 0; }
     letter-spacing: 0.04em;
 }
 
-.price-card > p { font-size: 14px; flex: 1; }
+.price-card > p:not(.card-label) { font-size: 14px; margin-top: var(--sp-md); }
 
-.price-card .card-btn { align-self: flex-start; margin-top: auto; }
+.price-card .price-amount { margin-top: var(--sp-md); }
 
-/* When a 2-col grid has an odd last item, span it full width */
-.services-grid > :nth-child(3):last-child,
-.prices-grid   > :nth-child(3):last-child {
-    grid-column: 1 / -1;
-}
+.price-card .card-btn { align-self: start; margin-top: var(--sp-md); }
+
+/* Remove bottom border from last-row cards */
+.prices-grid > :nth-last-child(-n+2) { border-bottom: none; }
+
 
 .prices-note {
     font-size: 13px;
@@ -1037,7 +1051,14 @@ section { padding: var(--section-pad) 0; }
     }
 
     .nav-links a,
-    .nav-shop-link { font-size: 16px; }
+    .nav-soon-link { font-size: 16px; }
+
+    .nav-item-soon--sep {
+        padding-left: 0;
+        border-left: none;
+        border-top: 0.5px solid var(--border);
+        padding-top: var(--sp-md);
+    }
 }
 
 @media (max-width: 1024px) {
@@ -1365,4 +1386,206 @@ section { padding: var(--section-pad) 0; }
 
 @media (max-width: 480px) {
     .submit-headline { font-size: 28px; }
+}
+
+/* ==========================================================
+   COURSE PAGE
+   ========================================================== */
+
+.page-course #site-nav {
+    background: var(--bg);
+    border-bottom-color: var(--border);
+}
+
+/* Hero — matches submit page: padding-top: var(--section-pad) = 120px.
+   With the fixed 72px nav, content sits 48px below the nav — identical to
+   every other section on the site. */
+.section-course-hero {
+    background: var(--bg);
+    padding-top: var(--section-pad);
+    padding-bottom: var(--section-pad);
+}
+
+/* The eyebrow uses .card-label (gold) but needs the same 8px bottom margin
+   as .section-label so the label → headline gap matches the site pattern. */
+.section-course-hero .card-label { margin-bottom: var(--sp-sm); }
+
+/* Group the subheadline tightly with the meta row; the meta row then gets the
+   standard var(--sp-xl) gap before the CTA (same as hero-body → hero-ctas). */
+.section-course-hero .hero-body { margin-bottom: var(--sp-md); }
+
+.course-hero-headline {
+    font-size: clamp(36px, 6vw, 76px);
+    margin-top: var(--sp-md);
+    margin-bottom: var(--sp-lg);
+}
+
+.course-meta {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--body-text);
+    margin-bottom: var(--sp-xl);
+}
+
+.course-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-sm);
+}
+
+.course-price {
+    font-size: 14px;
+    color: var(--body-text);
+}
+
+/* Who this is for */
+.section-course-who {
+    background: var(--surface);
+    border-top: 0.5px solid var(--border);
+}
+
+.course-who-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2xl);
+    align-items: start;
+}
+
+.course-who-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-lg);
+}
+
+.course-who-main p { font-size: 17px; }
+
+/* In a flex column, .section-headline carries its own margin-bottom (24px)
+   which stacks on top of the 24px flex gap — giving 48px to the first paragraph.
+   Zeroing it here lets the flex gap alone (24px) control the spacing, matching
+   the section-headline → intro-paragraph gap elsewhere on the site. */
+.course-who-main .section-headline { margin-bottom: 0; }
+
+/* Sidebar aligns with .coaching-block: gap var(--sp-md) + section-label
+   margin-bottom (8px) = 24px between label and list, same as coaching-block. */
+.course-who-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+    padding-top: var(--sp-md);
+}
+
+/* coaching-list has margin-top: var(--sp-sm) for use after a paragraph.
+   Here it follows a section-label directly — the gap is already handled
+   by the flex gap + section-label margin-bottom, so zero it out. */
+.course-who-sidebar .coaching-list { margin-top: 0; }
+
+/* Course content */
+.section-course-content {
+    background: var(--bg);
+    border-top: 0.5px solid var(--border);
+}
+
+.course-modules {
+    display: flex;
+    flex-direction: column;
+    border-top: 0.5px solid var(--border);
+    max-width: 760px;
+}
+
+.module-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: var(--sp-md);
+    padding: var(--sp-lg) 0;
+    border-bottom: 0.5px solid var(--border);
+    align-items: start;
+}
+
+.module-number {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    padding-top: 3px;
+}
+
+.module-title {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+}
+
+.module-desc {
+    font-size: 14px;
+    color: var(--body-text);
+    line-height: 1.65;
+}
+
+/* Instructor */
+.section-course-instructor {
+    background: var(--surface);
+    border-top: 0.5px solid var(--border);
+}
+
+.instructor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2xl);
+    align-items: start;
+}
+
+.instructor-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-lg);
+}
+
+/* In a flex column, element margins don't collapse and stack on top of the
+   flex gap. Zero them out here so the 24px flex gap alone controls all
+   vertical spacing — matching the paragraph rhythm in .coaching-main. */
+.instructor-col .section-label   { margin-bottom: 0; }
+.instructor-col .section-headline { margin-top: 0; margin-bottom: 0; }
+
+.instructor-credits {
+    font-size: 13px;
+    color: var(--body-text);
+    border-top: 0.5px solid var(--border);
+    padding-top: var(--sp-md);
+    line-height: 1.8;
+}
+
+.course-quotes-grid {
+    grid-template-columns: 1fr;
+}
+
+/* Final CTA */
+.section-course-cta {
+    background: var(--bg);
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+}
+
+.section-course-cta .section-headline,
+.section-course-cta .section-label { text-align: center; }
+
+.course-cta-fine {
+    font-size: 13px;
+    color: var(--body-text);
+    margin-top: var(--sp-lg);
+}
+
+/* Course responsive — mirrors the existing coaching/about breakpoints */
+@media (max-width: 1024px) {
+    .course-who-layout  { gap: var(--sp-xl); }
+    .instructor-layout  { gap: var(--sp-xl); }
+}
+
+@media (max-width: 768px) {
+    .course-who-layout  { grid-template-columns: 1fr; }
+    .instructor-layout  { grid-template-columns: 1fr; }
+    .course-who-sidebar { padding-top: 0; }
 }
