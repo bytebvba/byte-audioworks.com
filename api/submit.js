@@ -9,19 +9,28 @@ export default async function handler(req, res) {
     address_line1, address_line2, city, postal_code, country,
   } = req.body || {};
 
-  if (!service || !first_name || !last_name || !email) {
+  if (!service || !first_name || !last_name || !email || !file_link) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
-  const variables = {
+  if (req.body && req.body.website) {
+    return res.status(200).json({ ok: true });
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email))) {
+    return res.status(400).json({ error: 'Invalid email' });
+  }
+
+  const variables = clean({
     service, title, reference_tracks, notes, file_link,
     first_name, last_name, email, company, vat_number,
     address_line1, address_line2, city, postal_code, country,
-  };
+  });
 
   try {
     await sendEmail({
       to: 'bytebvba@gmail.com',
+      reply_to: email,
       template_id: 'new-track-submission',
       variables,
     });
@@ -39,7 +48,7 @@ export default async function handler(req, res) {
   }
 }
 
-async function sendEmail({ to, template_id, variables }) {
+async function sendEmail({ to, template_id, variables, reply_to }) {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -49,8 +58,8 @@ async function sendEmail({ to, template_id, variables }) {
     body: JSON.stringify({
       from: 'Byte Audioworks <info@byteaudioworks.com>',
       to: [to],
-      template_id,
-      variables,
+      ...(reply_to ? { reply_to } : {}),
+      template: { id: template_id, variables },
     }),
   });
 
@@ -60,4 +69,12 @@ async function sendEmail({ to, template_id, variables }) {
   }
 
   return response.json();
+}
+
+function clean(obj) {
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) {
+    out[k] = typeof v === 'string' ? v.trim().slice(0, 2000) : '';
+  }
+  return out;
 }

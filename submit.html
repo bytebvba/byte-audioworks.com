@@ -86,7 +86,7 @@
 
                             <div class="form-field">
                                 <label for="file_link">Send your files via</label>
-                                <input type="url" id="file_link" name="file_link" placeholder="Paste your WeTransfer, Dropbox, or file link here" autocomplete="off">
+                                <input type="url" id="file_link" name="file_link" required placeholder="Paste your WeTransfer, Dropbox, or file link here" autocomplete="off">
                                 <p class="field-hint">WeTransfer, Dropbox, Google Drive, or any link-based service — we'll download your files from there.</p>
                             </div>
                         </div>
@@ -382,6 +382,13 @@
             e.preventDefault();
 
             let valid = true;
+
+            // Add https:// if someone pastes a link without it
+            const linkField = submitForm.querySelector('[name="file_link"]');
+            const linkVal = linkField.value.trim();
+            if (linkVal && !/^https?:\/\//i.test(linkVal)) {
+                linkField.value = 'https://' + linkVal;
+            }
 
             // Text / email / number / textarea / select fields
             submitForm.querySelectorAll(
