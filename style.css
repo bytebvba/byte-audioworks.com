@@ -1076,7 +1076,7 @@ section { padding: var(--section-pad) 0; }
 @media (max-width: 768px) {
     :root {
         --sp-2xl:       56px;
-        --section-pad:  80px;
+        --section-pad:  64px;
     }
 
     .container { padding: 0 var(--sp-lg); }
@@ -1085,7 +1085,8 @@ section { padding: var(--section-pad) 0; }
     .nav-inner { padding: 0 var(--sp-lg); }
 
     /* Hero — reduce inner padding; flex centering handles the vertical rhythm */
-    .hero-inner { padding-top: var(--sp-lg); padding-bottom: var(--sp-lg); }
+    .hero        { min-height: auto; padding-bottom: var(--sp-xl); }
+    .hero-inner  { padding-top: var(--sp-2xl); padding-bottom: var(--sp-lg); }
     .hero-ctas  { flex-direction: column; align-items: flex-start; }
 
     .featured-quote { padding: var(--sp-xl) var(--sp-lg); }
