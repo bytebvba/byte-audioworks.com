@@ -721,12 +721,30 @@ section { padding: var(--section-pad) 0; }
 
 .faq-list { max-width: 760px; }
 
+/* Desktop & tablet: two independent columns (questions 1–5 left, 6–10 right) over the
+   full content width. Each column stacks on its own, so opening a question only
+   pushes down the questions below it in the same column. */
+@media (min-width: 769px) {
+    .faq-list {
+        max-width: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--sp-2xl);
+        align-items: start;
+    }
+}
+
 .faq-item {
     border-top: 0.5px solid var(--border);
 }
 
-.faq-item:last-child {
+.faq-col > .faq-item:last-child {
     border-bottom: 0.5px solid var(--border);
+}
+
+/* Mobile: the two columns stack into one list — no double line where they meet */
+@media (max-width: 768px) {
+    .faq-col:first-child > .faq-item:last-child { border-bottom: none; }
 }
 
 .faq-question {
@@ -735,7 +753,7 @@ section { padding: var(--section-pad) 0; }
     justify-content: space-between;
     align-items: center;
     gap: var(--sp-lg);
-    padding: var(--sp-lg) 0;
+    padding: 18px 0;                 /* was 24px: a more compact list */
     text-align: left;
     font-family: var(--font-body);
     font-size: 16px;
@@ -775,7 +793,7 @@ section { padding: var(--section-pad) 0; }
 
 .faq-body-inner p {
     line-height: 1.7;
-    padding-bottom: var(--sp-lg);
+    padding-bottom: 18px;
     max-width: 620px;
 }
 
