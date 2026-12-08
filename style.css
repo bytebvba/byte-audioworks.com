@@ -1623,22 +1623,38 @@ section { padding: var(--section-pad) 0; }
     /* Paragraph text: calmer than desktop, between the old --muted and --body-text */
     :root { --muted: #A3A1B0; }
 
-    /* Hero: the client strip follows directly; give it the same space below the
-       button as the Services section has above its label, so the strip sits centred */
-    .hero        { padding-bottom: 0; }
-    .hero-inner  { padding-bottom: var(--section-pad); }
+    /* Hero fills the first screen minus the ticker, so on load the ticker sits
+       at the bottom of the screen. Content is centred in the space above it. */
+    :root { --ticker-h: 56px; }
+    .hero {
+        min-height: calc(100vh - var(--ticker-h));
+        min-height: calc(100svh - var(--ticker-h));
+        padding-bottom: 0;
+    }
+    .hero-inner { padding-bottom: var(--sp-2xl); }
 
     /* Hero CTA: 20% smaller than desktop (20px 44px / 13px) */
     .btn--hero { padding: 16px 35px; font-size: 10.4px; }
 
-    /* Client ticker: a normal strip below the hero that scrolls away with the page
-       (fixed to the bottom on desktop only), so no bottom padding is needed for it */
+    /* Client ticker: sticky to the bottom of the screen while the hero is in view,
+       then scrolls away with the page (fixed to the bottom on desktop only).
+       It sits directly after the hero inside <main>; no ancestor clips overflow
+       (body uses overflow-x: clip, which does not break sticky). */
+    body { overflow-x: clip; }
     .page-home { padding-bottom: 0; }
 
     .page-home .clients-strip {
-        position: relative;
-        z-index: auto;
-        border-bottom: none;          /* Services' own top border closes the strip */
+        position: sticky;
+        bottom: 0;
+        left: auto;
+        right: auto;
+        z-index: 50;
+        height: var(--ticker-h);
+        padding: 0;
+        display: flex;
+        align-items: center;
+        background: var(--bg);        /* same as the hero */
+        border: none;
     }
 
     .clients-track      { animation-duration: 90s; }
