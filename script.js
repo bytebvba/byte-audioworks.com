@@ -125,3 +125,18 @@ if (tickerEl) {
     }, { passive: true });
     updateTicker();
 }
+
+
+// REFERENCES "show more" (mobile) — reveals the remaining reference cards.
+// The button and the collapsed state are only styled at ≤768px.
+const refsGrid = document.getElementById('references-grid');
+const refsMore = document.querySelector('.references-more');
+
+if (refsGrid && refsMore) {
+    refsMore.addEventListener('click', () => {
+        const expanded = refsGrid.classList.toggle('is-expanded');
+        refsMore.setAttribute('aria-expanded', String(expanded));
+        refsMore.textContent = expanded ? 'Show fewer references' : 'Show more references';
+        if (!expanded) refsMore.scrollIntoView({ block: 'nearest' });
+    });
+}

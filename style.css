@@ -86,15 +86,28 @@ p  { color: var(--muted); font-size: 16px; line-height: 1.7; }
     margin-bottom: var(--sp-sm);
 }
 
-/* accent-colored card labels */
-.card-label {
+/* Sub-label: any label inside a section (card labels, in-section labels such as
+   "What we work on"). Same size and spacing as .section-label, in the accent colour. */
+.sub-label {
     font-family: var(--font-body);
     font-size: 10px;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--accent);
-    margin-bottom: 0;
+    margin-bottom: var(--sp-sm);
+}
+
+/* In cards the label sits in its own grid row: no extra bottom margin */
+.service-card .sub-label,
+.price-card .sub-label { margin-bottom: 0; }
+
+/* Note: small supporting lines ("Interested? Get in touch…", price notes, fine print).
+   Same size as body text, no italics, in the darker body-text grey. */
+.note {
+    font-size: 16px;
+    font-style: normal;
+    color: var(--body-text);
 }
 
 /* ==========================================================
@@ -117,7 +130,6 @@ section { padding: var(--section-pad) 0; }
 .section-intro {
     max-width: 660px;
     margin-bottom: var(--sp-xl);
-    font-size: 17px;
 }
 
 .section-intro--center {
@@ -285,9 +297,7 @@ section { padding: var(--section-pad) 0; }
 
 .hero-body {
     max-width: 580px;
-    font-size: 17px;
     margin-bottom: var(--sp-xl);
-    color: var(--body-text);
 }
 
 .hero-ctas {
@@ -354,7 +364,7 @@ section { padding: var(--section-pad) 0; }
    SERVICES
    ========================================================== */
 /* Section backgrounds alternate down the home page:
-   hero bg → services surface → references bg → quotes surface → about bg →
+   hero bg → services surface → references bg → about surface → quotes bg →
    prices surface → coaching bg → faq surface → cta bg → contact surface */
 .section-services {
     background: var(--surface);
@@ -385,13 +395,8 @@ section { padding: var(--section-pad) 0; }
 
 .service-card h3 { margin: 0; margin-top: var(--sp-md); }
 
-.service-card > p:not(.card-label) { font-size: 15px; margin-top: var(--sp-md); }
+.service-card > p:not(.sub-label) { margin-top: var(--sp-md); }
 
-.service-note {
-    font-size: 13px;
-    color: var(--body-text);
-    font-style: italic;
-}
 
 .card-badge {
     position: absolute;
@@ -431,8 +436,6 @@ section { padding: var(--section-pad) 0; }
 }
 
 .coaching-main { display: flex; flex-direction: column; gap: var(--sp-lg); }
-.coaching-main p { font-size: 17px; }
-
 .coaching-sidebar {
     display: flex;
     flex-direction: column;
@@ -454,7 +457,6 @@ section { padding: var(--section-pad) 0; }
 }
 
 .coaching-list li {
-    font-size: 15px;
     color: var(--muted);
     padding-left: var(--sp-lg);
     position: relative;
@@ -467,7 +469,6 @@ section { padding: var(--section-pad) 0; }
     color: var(--accent);
 }
 
-.coaching-note { font-size: 14px; color: var(--body-text); font-style: italic; }
 
 /* Coaching testimonials */
 .coaching-testimonials {
@@ -475,7 +476,7 @@ section { padding: var(--section-pad) 0; }
     padding-top: var(--sp-2xl);
 }
 
-.coaching-testimonials .section-label { margin-bottom: var(--sp-xl); }
+.coaching-testimonials .sub-label { margin-bottom: var(--sp-xl); }
 
 .coaching-quotes-grid {
     display: grid;
@@ -495,7 +496,6 @@ section { padding: var(--section-pad) 0; }
 }
 
 .coaching-quote p {
-    font-size: 15px;
     font-style: italic;
     line-height: 1.7;
     flex: 1;
@@ -524,7 +524,7 @@ section { padding: var(--section-pad) 0; }
    ABOUT
    ========================================================== */
 .section-about {
-    background: var(--bg);
+    background: var(--surface);
     border-top: 0.5px solid var(--border);
 }
 
@@ -558,14 +558,6 @@ section { padding: var(--section-pad) 0; }
 
 .about-block { display: flex; flex-direction: column; gap: var(--sp-md); }
 
-.about-label {
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--white);
-    letter-spacing: 0.02em;
-    line-height: 1.3;
-}
 
 
 .about-block .btn { align-self: flex-start; margin-top: var(--sp-lg); }
@@ -574,7 +566,7 @@ section { padding: var(--section-pad) 0; }
    FEATURED QUOTES
    ========================================================== */
 .section-featured-quotes {
-    background: var(--surface);
+    background: var(--bg);
     border-top: 0.5px solid var(--border);
     padding: var(--section-pad) 0;
 }
@@ -639,12 +631,13 @@ section { padding: var(--section-pad) 0; }
 
 .reference-card:hover { background: #201f28; }
 
+/* "Show more references" toggle — mobile only (see mobile block) */
+.references-more { display: none; }
+
 .reference-card p {
-    font-size: 14px;
     font-style: italic;
     line-height: 1.75;
     flex: 1;
-    color: var(--body-text);
 }
 
 .reference-card footer strong {
@@ -703,7 +696,7 @@ section { padding: var(--section-pad) 0; }
     letter-spacing: 0.04em;
 }
 
-.price-card > p:not(.card-label) { font-size: 14px; margin-top: var(--sp-md); }
+.price-card > p:not(.sub-label) { margin-top: var(--sp-md); }
 
 .price-card .price-amount { margin-top: var(--sp-md); }
 
@@ -714,8 +707,6 @@ section { padding: var(--section-pad) 0; }
 
 
 .prices-note {
-    font-size: 13px;
-    color: var(--body-text);
     text-align: center;
     margin-top: var(--sp-sm);
 }
@@ -783,8 +774,6 @@ section { padding: var(--section-pad) 0; }
 .faq-body-inner { overflow: hidden; }
 
 .faq-body-inner p {
-    color: var(--muted);
-    font-size: 15px;
     line-height: 1.7;
     padding-bottom: var(--sp-lg);
     max-width: 620px;
@@ -830,10 +819,6 @@ section { padding: var(--section-pad) 0; }
     margin-bottom: var(--sp-xl);
 }
 
-.contact-submit-cta p {
-    font-size: 14px;
-    color: var(--body-text);
-}
 
 .contact-email-note {
     margin-top: var(--sp-lg);
@@ -849,8 +834,6 @@ section { padding: var(--section-pad) 0; }
 .contact-email:hover { color: var(--accent); }
 
 .contact-faq-note {
-    font-size: 14px;
-    color: var(--body-text);
     margin-top: var(--sp-sm);
     margin-bottom: var(--sp-lg);
 }
@@ -1102,7 +1085,7 @@ section { padding: var(--section-pad) 0; }
 
     /* Coaching testimonials — tighter before the quote grid */
     .coaching-testimonials              { padding-top: var(--sp-xl); }
-    .coaching-testimonials .section-label { margin-bottom: var(--sp-lg); }
+    .coaching-testimonials .sub-label { margin-bottom: var(--sp-lg); }
 
     /* Grids → single column */
     .services-grid        { grid-template-columns: 1fr; }
@@ -1164,7 +1147,6 @@ section { padding: var(--section-pad) 0; }
 }
 
 .submit-subtext {
-    font-size: 17px;
     max-width: 660px;
     margin-bottom: var(--sp-xl);
 }
@@ -1191,15 +1173,6 @@ section { padding: var(--section-pad) 0; }
     width: 100%;
 }
 
-.submit-section-label {
-    font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--body-text);
-    margin-bottom: var(--sp-sm);
-}
 
 /* Submit form inputs use surface background (sits on --bg page) */
 .submit-form .form-field input,
@@ -1259,9 +1232,6 @@ section { padding: var(--section-pad) 0; }
 
 /* Field hint text (e.g. VAT note) */
 .field-hint {
-    font-size: 12px;
-    color: var(--body-text);
-    font-style: italic;
     margin-top: 4px;
 }
 
@@ -1411,10 +1381,6 @@ section { padding: var(--section-pad) 0; }
     padding-bottom: var(--section-pad);
 }
 
-/* The eyebrow uses .card-label (gold) but needs the same 8px bottom margin
-   as .section-label so the label → headline gap matches the site pattern. */
-.section-course-hero .card-label { margin-bottom: var(--sp-sm); }
-
 /* Group the subheadline tightly with the meta row; the meta row then gets the
    standard var(--sp-xl) gap before the CTA (same as hero-body → hero-ctas). */
 .section-course-hero .hero-body { margin-bottom: var(--sp-md); }
@@ -1426,9 +1392,6 @@ section { padding: var(--section-pad) 0; }
 }
 
 .course-meta {
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--body-text);
     margin-bottom: var(--sp-xl);
 }
 
@@ -1439,10 +1402,6 @@ section { padding: var(--section-pad) 0; }
     gap: var(--sp-sm);
 }
 
-.course-price {
-    font-size: 14px;
-    color: var(--body-text);
-}
 
 /* Who this is for */
 .section-course-who {
@@ -1462,8 +1421,6 @@ section { padding: var(--section-pad) 0; }
     flex-direction: column;
     gap: var(--sp-lg);
 }
-
-.course-who-main p { font-size: 17px; }
 
 /* In a flex column, .section-headline carries its own margin-bottom (24px)
    which stacks on top of the 24px flex gap — giving 48px to the first paragraph.
@@ -1516,19 +1473,7 @@ section { padding: var(--section-pad) 0; }
     padding-top: 3px;
 }
 
-.module-title {
-    font-family: var(--font-body);
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 4px;
-}
-
-.module-desc {
-    font-size: 14px;
-    color: var(--body-text);
-    line-height: 1.65;
-}
+.module-item h3 { margin-bottom: 4px; }
 
 /* Instructor */
 .section-course-instructor {
@@ -1552,12 +1497,11 @@ section { padding: var(--section-pad) 0; }
 /* In a flex column, element margins don't collapse and stack on top of the
    flex gap. Zero them out here so the 24px flex gap alone controls all
    vertical spacing — matching the paragraph rhythm in .coaching-main. */
-.instructor-col .section-label   { margin-bottom: 0; }
+.instructor-col .section-label,
+.instructor-col .sub-label       { margin-bottom: 0; }
 .instructor-col .section-headline { margin-top: 0; margin-bottom: 0; }
 
 .instructor-credits {
-    font-size: 13px;
-    color: var(--body-text);
     border-top: 0.5px solid var(--border);
     padding-top: var(--sp-md);
     line-height: 1.8;
@@ -1578,8 +1522,6 @@ section { padding: var(--section-pad) 0; }
 .section-course-cta .section-label { text-align: center; }
 
 .course-cta-fine {
-    font-size: 13px;
-    color: var(--body-text);
     margin-top: var(--sp-lg);
 }
 
@@ -1604,7 +1546,6 @@ section { padding: var(--section-pad) 0; }
 @media (max-width: 768px) {
     h1,
     .hero-headline        { font-size: clamp(24px, 7.5vw, 40px); }
-    .hero-body            { font-size: 16px; }
     .course-hero-headline { font-size: clamp(24px, 7.2vw, 40px); }
     h2,
     .section-headline,
@@ -1684,6 +1625,14 @@ section { padding: var(--section-pad) 0; }
 
     /* Dropdown menu: 20% less space between items (48px → 38.4px) */
     .nav-links { gap: calc(var(--sp-xl) * 0.8); }
+
+    /* References: only the key cards (Showtek, W&W) until "Show more references"
+       is tapped; Timmy Trumpet and Coone appear in the quotes section after About. */
+    .references-grid:not(.is-expanded) > .reference-card:not(.reference-card--key) { display: none; }
+    .references-more {
+        display: inline-block;
+        margin-top: var(--sp-lg);
+    }
 
     /* Coaching CTA: a normal button, not a full-width bar */
     .coaching-sidebar .btn { align-self: flex-start; }
