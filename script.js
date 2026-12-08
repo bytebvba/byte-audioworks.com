@@ -107,14 +107,21 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 
-// CLIENT TICKER (mobile) — fade the fixed ticker out once the hero is mostly
-// out of view, and back in when scrolling up into it. The .is-hidden class is
-// only styled at ≤768px, so desktop keeps its always-visible ticker.
-const heroEl   = document.getElementById('hero');
+// CLIENT TICKER (mobile) — the fixed ticker is only shown at the very top of the
+// page. As soon as the user scrolls it fades out (before Services content can
+// slide under it); scrolling back to the top fades it in again. The .is-hidden
+// class is only styled at ≤768px, so desktop keeps its always-visible ticker.
 const tickerEl = document.querySelector('.page-home .clients-strip');
 
-if (heroEl && tickerEl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-        tickerEl.classList.toggle('is-hidden', entry.intersectionRatio < 0.5);
-    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(heroEl);
+if (tickerEl) {
+    const TOP_TOLERANCE = 4; // px — ignores iOS rubber-band bounce at the top
+    let ticking = false;
+    const updateTicker = () => {
+        tickerEl.classList.toggle('is-hidden', window.scrollY > TOP_TOLERANCE);
+        ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateTicker); }
+    }, { passive: true });
+    updateTicker();
 }

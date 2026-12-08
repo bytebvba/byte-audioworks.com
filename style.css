@@ -1637,10 +1637,10 @@ section { padding: var(--section-pad) 0; }
     /* Hero CTA: 20% smaller than desktop (20px 44px / 13px) */
     .btn--hero { padding: 16px 35px; font-size: 10.4px; }
 
-    /* Client ticker: fixed to the bottom of the screen, over the hero. Its background
-       fades from transparent to the hero colour so it doesn't read as a block, and it
-       clears the iPhone home-indicator area. script.js adds .is-hidden once the hero
-       is mostly out of view, fading it out; it fades back in on the way up. */
+    /* Client ticker: fixed to the bottom of the screen with a solid hero background,
+       so nothing ever shows through it. It is only shown at the very top of the page:
+       script.js adds .is-hidden as soon as the user scrolls, fading it out quickly,
+       and removes it again back at the top. Clears the iPhone home-indicator area. */
     .page-home { padding-bottom: 0; }
 
     .page-home .clients-strip {
@@ -1649,20 +1649,35 @@ section { padding: var(--section-pad) 0; }
         left: 0;
         right: 0;
         z-index: 50;
-        padding: 28px 0 calc(16px + env(safe-area-inset-bottom, 0px));
-        background: linear-gradient(to bottom, rgba(13, 13, 15, 0), var(--bg) 55%);
+        padding: 18px 0 calc(18px + env(safe-area-inset-bottom, 0px));
+        background: var(--bg);
         border: none;
-        /* soft fade on the left and right edges: names fade in and out */
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-                mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
-        transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        /* Leaving/returning is a quick slide (200ms ease-out) while staying fully
+           opaque, so text underneath can never show through a half-faded ticker.
+           Opacity only switches once it is off-screen (out) or right away (back in). */
+        transition: transform 0.2s ease-out, opacity 0s linear 0s;
     }
 
     .page-home .clients-strip.is-hidden {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(100%);
+        pointer-events: none;
+        transition: transform 0.2s ease-out, opacity 0s linear 0.2s;
+    }
+
+    /* Soft fade on the left and right edges of the names (solid hero colour → transparent) */
+    .clients-strip::before,
+    .clients-strip::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 56px;
+        z-index: 1;
         pointer-events: none;
     }
+    .clients-strip::before { left: 0;  background: linear-gradient(to right, var(--bg), transparent); }
+    .clients-strip::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
 
     .clients-track      { animation-duration: 90s; }
     .clients-track span { color: #6E6E6E; }
