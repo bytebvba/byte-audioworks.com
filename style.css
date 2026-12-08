@@ -1597,10 +1597,17 @@ section { padding: var(--section-pad) 0; }
    ========================================================== */
 @media (max-width: 768px) {
     h1,
-    .hero-headline        { font-size: clamp(28px, 9.5vw, 52px); }
+    .hero-headline        { font-size: clamp(24px, 7.5vw, 40px); }
+    .hero-body            { font-size: 16px; }
     .course-hero-headline { font-size: clamp(24px, 7.2vw, 40px); }
     h2,
     .section-headline,
     .submit-headline      { font-size: clamp(20px, 6.4vw, 28px); }
     h3                    { font-size: 19px; }
+
+    /* Anchor landing: the label sits below the fixed nav with the same gap
+       above it as between the label and the heading (--sp-md). */
+    #services, #coaching, #about, #references, #prices, #faq, #contact {
+        scroll-margin-top: calc(var(--nav-h) + var(--sp-md) - var(--section-pad));
+    }
 }
