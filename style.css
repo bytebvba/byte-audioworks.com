@@ -1385,9 +1385,7 @@ section { padding: var(--section-pad) 0; }
    SUBMIT PAGE — RESPONSIVE
    ========================================================== */
 
-@media (max-width: 480px) {
-    .submit-headline { font-size: 28px; }
-}
+/* Mobile headline sizes live in the MOBILE TYPE SCALE block at the end of this file. */
 
 /* ==========================================================
    COURSE PAGE
@@ -1589,4 +1587,20 @@ section { padding: var(--section-pad) 0; }
     .course-who-layout  { grid-template-columns: 1fr; }
     .instructor-layout  { grid-template-columns: 1fr; }
     .course-who-sidebar { padding-top: 0; }
+}
+
+/* ==========================================================
+   MOBILE TYPE SCALE — one consistent set of headline sizes
+   Kept last so it overrides the page-specific headline rules above.
+   Sized so each <br>-separated headline line fits on one line
+   (e.g. "Your silent partner," / "for loud results.").
+   ========================================================== */
+@media (max-width: 768px) {
+    h1,
+    .hero-headline        { font-size: clamp(28px, 9.5vw, 52px); }
+    .course-hero-headline { font-size: clamp(24px, 7.2vw, 40px); }
+    h2,
+    .section-headline,
+    .submit-headline      { font-size: clamp(20px, 6.4vw, 28px); }
+    h3                    { font-size: 19px; }
 }
