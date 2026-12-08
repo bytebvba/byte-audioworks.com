@@ -105,3 +105,16 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 });
+
+
+// CLIENT TICKER (mobile) — fade the fixed ticker out once the hero is mostly
+// out of view, and back in when scrolling up into it. The .is-hidden class is
+// only styled at ≤768px, so desktop keeps its always-visible ticker.
+const heroEl   = document.getElementById('hero');
+const tickerEl = document.querySelector('.page-home .clients-strip');
+
+if (heroEl && tickerEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+        tickerEl.classList.toggle('is-hidden', entry.intersectionRatio < 0.5);
+    }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(heroEl);
+}

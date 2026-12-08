@@ -1623,56 +1623,49 @@ section { padding: var(--section-pad) 0; }
     /* Paragraph text: calmer than desktop, between the old --muted and --body-text */
     :root { --muted: #A3A1B0; }
 
-    /* Hero fills the first screen minus the ticker, so on load the ticker sits
-       at the bottom of the screen. Content is centred in the space above it. */
-    :root { --ticker-h: 56px; }
-    .hero {
-        min-height: calc(100vh - var(--ticker-h));
-        min-height: calc(100svh - var(--ticker-h));
-        padding-bottom: 0;
-    }
-    .hero-inner { padding-bottom: var(--sp-2xl); }
+    /* Hero flows straight into Services: the button-to-Services gap is just the
+       Services section's own top padding (the ticker floats over, out of flow) */
+    .hero,
+    .hero-inner { padding-bottom: 0; }
+
+    /* Services: same dark background as the hero, no edge between them.
+       Cards switch back to the lighter surface so they still stand out. */
+    .section-services        { background: var(--bg); border-top: none; }
+    .service-card            { background: var(--surface); }
+    .service-card:hover      { background: #201f28; }
 
     /* Hero CTA: 20% smaller than desktop (20px 44px / 13px) */
     .btn--hero { padding: 16px 35px; font-size: 10.4px; }
 
-    /* Client ticker: sticky to the bottom of the screen while the hero is in view,
-       then scrolls away with the page (fixed to the bottom on desktop only).
-       It sits directly after the hero inside <main>; no ancestor clips overflow
-       (body uses overflow-x: clip, which does not break sticky). */
-    body { overflow-x: clip; }
+    /* Client ticker: fixed to the bottom of the screen, over the hero. Its background
+       fades from transparent to the hero colour so it doesn't read as a block, and it
+       clears the iPhone home-indicator area. script.js adds .is-hidden once the hero
+       is mostly out of view, fading it out; it fades back in on the way up. */
     .page-home { padding-bottom: 0; }
 
     .page-home .clients-strip {
-        position: sticky;
+        position: fixed;
         bottom: 0;
-        left: auto;
-        right: auto;
+        left: 0;
+        right: 0;
         z-index: 50;
-        height: var(--ticker-h);
-        padding: 0;
-        display: flex;
-        align-items: center;
-        background: var(--bg);        /* same as the hero */
+        padding: 28px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(to bottom, rgba(13, 13, 15, 0), var(--bg) 55%);
         border: none;
+        /* soft fade on the left and right edges: names fade in and out */
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+                mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+        transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+
+    .page-home .clients-strip.is-hidden {
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
     }
 
     .clients-track      { animation-duration: 90s; }
     .clients-track span { color: #6E6E6E; }
-
-    /* Soft fade on both edges: names fade in and out instead of being cut off */
-    .clients-strip::before,
-    .clients-strip::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 56px;
-        z-index: 1;
-        pointer-events: none;
-    }
-    .clients-strip::before { left: 0;  background: linear-gradient(to right, var(--bg), transparent); }
-    .clients-strip::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
 
     /* Dropdown menu: 20% less space between items (48px → 38.4px) */
     .nav-links { gap: calc(var(--sp-xl) * 0.8); }
