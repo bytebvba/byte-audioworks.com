@@ -353,7 +353,13 @@ section { padding: var(--section-pad) 0; }
 /* ==========================================================
    SERVICES
    ========================================================== */
-.section-services { background: var(--bg); }
+/* Section backgrounds alternate down the home page:
+   hero bg → services surface → references bg → quotes surface → about bg →
+   prices surface → coaching bg → faq surface → cta bg → contact surface */
+.section-services {
+    background: var(--surface);
+    border-top: 0.5px solid var(--border);
+}
 
 .services-grid {
     display: grid;
@@ -364,7 +370,7 @@ section { padding: var(--section-pad) 0; }
 }
 
 .service-card {
-    background: var(--surface);
+    background: var(--bg);
     padding: var(--sp-lg);
     display: grid;
     grid-template-rows: subgrid;
@@ -375,7 +381,7 @@ section { padding: var(--section-pad) 0; }
     border-bottom: 1px solid var(--border);
 }
 
-.service-card:hover { background: #201f28; }
+.service-card:hover { background: #15141a; }
 
 .service-card h3 { margin: 0; margin-top: var(--sp-md); }
 
@@ -518,7 +524,7 @@ section { padding: var(--section-pad) 0; }
    ABOUT
    ========================================================== */
 .section-about {
-    background: var(--surface);
+    background: var(--bg);
     border-top: 0.5px solid var(--border);
 }
 
@@ -568,7 +574,7 @@ section { padding: var(--section-pad) 0; }
    FEATURED QUOTES
    ========================================================== */
 .section-featured-quotes {
-    background: var(--bg);
+    background: var(--surface);
     border-top: 0.5px solid var(--border);
     padding: var(--section-pad) 0;
 }
@@ -718,7 +724,7 @@ section { padding: var(--section-pad) 0; }
    FAQ
    ========================================================== */
 .section-faq {
-    background: var(--bg);
+    background: var(--surface);
     border-top: 0.5px solid var(--border);
 }
 
@@ -1610,4 +1616,51 @@ section { padding: var(--section-pad) 0; }
     #services, #coaching, #about, #references, #prices, #faq, #contact {
         scroll-margin-top: calc(var(--nav-h) + var(--sp-md) - var(--section-pad));
     }
+
+    /* Submit page: same landing as the anchors — label 16px below the nav */
+    .section-submit { padding-top: calc(var(--nav-h) + var(--sp-md)); }
+
+    /* Paragraph text: calmer than desktop, between the old --muted and --body-text */
+    :root { --muted: #A3A1B0; }
+
+    /* Hero: the client strip follows directly; give it the same space below the
+       button as the Services section has above its label, so the strip sits centred */
+    .hero        { padding-bottom: 0; }
+    .hero-inner  { padding-bottom: var(--section-pad); }
+
+    /* Hero CTA: 20% smaller than desktop (20px 44px / 13px) */
+    .btn--hero { padding: 16px 35px; font-size: 10.4px; }
+
+    /* Client ticker: a normal strip below the hero that scrolls away with the page
+       (fixed to the bottom on desktop only), so no bottom padding is needed for it */
+    .page-home { padding-bottom: 0; }
+
+    .page-home .clients-strip {
+        position: relative;
+        z-index: auto;
+        border-bottom: none;          /* Services' own top border closes the strip */
+    }
+
+    .clients-track      { animation-duration: 90s; }
+    .clients-track span { color: #6E6E6E; }
+
+    /* Soft fade on both edges: names fade in and out instead of being cut off */
+    .clients-strip::before,
+    .clients-strip::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 56px;
+        z-index: 1;
+        pointer-events: none;
+    }
+    .clients-strip::before { left: 0;  background: linear-gradient(to right, var(--bg), transparent); }
+    .clients-strip::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
+
+    /* Dropdown menu: 20% less space between items (48px → 38.4px) */
+    .nav-links { gap: calc(var(--sp-xl) * 0.8); }
+
+    /* Coaching CTA: a normal button, not a full-width bar */
+    .coaching-sidebar .btn { align-self: flex-start; }
 }
