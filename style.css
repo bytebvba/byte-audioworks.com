@@ -292,9 +292,18 @@ section { padding: var(--section-pad) 0; }
 
 /* Hero photo (pictures/PROCESSED/studio-hero.webp, preloaded in index.html).
    Purely decorative and out of flow: the text, its spacing and the ticker are untouched.
-   ::before = the photo, covering the right 65% of the hero.
-   ::after  = the shading on top of it: solid background over the left 35% fading out to
-              the right, plus soft fades into the nav (top) and the ticker (bottom). */
+   The image is a soft duotone in the site colours, dimmer than the body text.
+
+   Desktop (≥1280px): the photo is sized and placed so the studio screen sits just to
+   the right of "partner," in the headline, vertically centred on that line.
+     --p  x where "partner," ends (the headline has fixed metrics, see h1 / .container)
+     --s  width of the screen = the free space right of --p, minus a gap on both sides,
+          capped at 38vh so the photo never gets oversized on wide screens
+   In the source image the screen spans 38.1%–65.9% of the width (27.8%) and its centre
+   sits at 45.6% of the height; the box keeps the image's 2048 / 1365 ratio.
+   Edges: the photo's own mask fades its left, top and bottom edges; the shading layer
+   (::after) adds the solid left side, the fades into the nav and ticker, and a soft
+   fade at the right edge of the page, so the photo has no hard edge anywhere. */
 #hero { position: relative; isolation: isolate; }
 
 .hero-bg {
@@ -309,22 +318,33 @@ section { padding: var(--section-pad) 0; }
 .hero-bg::after {
     content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
 }
 
 .hero-bg::before {
-    right: 0;
-    width: 65%;
-    background: url('pictures/PROCESSED/studio-hero.webp') 15% center / cover no-repeat;
+    --p: calc(50% + 367px);                          /* container left + 919px */
+    --s: min(100% - var(--p) - 76px, 38vh);          /* 28px gap left, 48px right */
+    left: calc(var(--p) + 28px - var(--s) * 1.3684); /* screen's left edge = --p + 28px */
+    top: calc(50% - 131px);                          /* centre of the "partner," line */
+    width: calc(var(--s) * 3.5930);
+    aspect-ratio: 2048 / 1365;
+    transform: translateY(-45.6%);
+    background: url('pictures/PROCESSED/studio-hero.webp') center / 100% 100% no-repeat;
+    -webkit-mask-image:
+        linear-gradient(to right,  transparent 0%, #000 32%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 76%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to right,  transparent 0%, #000 32%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 76%, transparent 100%);
+            mask-composite: intersect;
 }
 
 .hero-bg::after {
-    left: 0;
-    right: 0;
+    inset: 0;
     background:
         linear-gradient(to bottom, var(--bg) 0, rgba(13, 13, 15, 0) calc(var(--nav-h) + 96px)),
         linear-gradient(to top,    var(--bg) 0, rgba(13, 13, 15, 0) 220px),
+        linear-gradient(to left,   var(--bg) 0, rgba(13, 13, 15, 0) 48px),
         linear-gradient(to right,
             var(--bg) 0%,
             var(--bg) 35%,
@@ -344,31 +364,45 @@ section { padding: var(--section-pad) 0; }
     position: absolute;
     inset: -40px -90px -40px -40px;
     background: rgba(13, 13, 15, 0.78);
-    filter: blur(32px);
+    /* soft edges via masks (a blur filter left faint banding on the dark background) */
+    -webkit-mask-image:
+        linear-gradient(to right,  #000 calc(100% - 110px), transparent),
+        linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    -webkit-mask-composite: source-in;
+            mask-image:
+        linear-gradient(to right,  #000 calc(100% - 110px), transparent),
+        linear-gradient(to bottom, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+            mask-composite: intersect;
     z-index: -1;
     pointer-events: none;
 }
 
-/* Hero photo on mobile (≤768px):
-   The photo sits behind the whole hero (900px file), framed on Freek and the
-   screen, under a darker overlay so the text stays easy to read. */
-@media (max-width: 768px) {
+/* Hero photo below 1280px (tablet and mobile): the headline leaves too little room
+   beside it, so the photo sits behind the whole hero, framed on Freek and the screen,
+   under a darker overlay so the text stays easy to read. Phones get the 900px file. */
+@media (max-width: 1279px) {
     .hero-bg::before {
-        width: 100%;
-        background-image: url('pictures/PROCESSED/studio-hero-900.webp');
-        background-position: 29% center;
+        inset: 0;
+        width: auto;
+        aspect-ratio: auto;
+        transform: none;
+        background: url('pictures/PROCESSED/studio-hero.webp') 29% center / cover no-repeat;
+        -webkit-mask-image: none;
+                mask-image: none;
     }
 
     .hero-bg::after {
         background:
             linear-gradient(to bottom, var(--bg) 0, rgba(13, 13, 15, 0) calc(var(--nav-h) + 24px)),
             linear-gradient(to top,    var(--bg) 0, rgba(13, 13, 15, 0) 120px),
-            rgba(13, 13, 15, 0.62);
+            rgba(13, 13, 15, 0.7);
     }
-
-    #hero .hero-body::before { inset: -24px -16px; filter: blur(20px); }
 }
 
+@media (max-width: 768px) {
+    .hero-bg::before { background-image: url('pictures/PROCESSED/studio-hero-900.webp'); }
+    #hero .hero-body::before { inset: -24px -16px; }
+}
 
 .hero-headline {
     margin-top: var(--sp-md);
