@@ -9,6 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
     <link rel="icon" href="brand_assets/BYTE FAVICON 2026.png" type="image/png">
+    <!-- Hero photo: each preload matches the media query that uses that file in style.css -->
+    <link rel="preload" href="pictures/PROCESSED/studio-hero.webp" as="image" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" href="pictures/PROCESSED/studio-hero-900.webp" as="image" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-home">
@@ -44,6 +47,7 @@
 
         <!-- HERO -->
         <section id="hero" class="hero">
+            <div class="hero-bg" aria-hidden="true"></div>
             <div class="container hero-inner">
                 <p class="section-label fade-in">Mixing · Mastering · Production</p>
                 <h1 class="hero-headline fade-in">Your silent partner,<br>for loud results.</h1>
