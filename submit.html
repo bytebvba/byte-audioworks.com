@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Submit Your Track — Byte Audioworks</title>
     <meta name="description" content="Submit your track for mastering, stem mastering or mixdown. Fill in your details and we'll get back to you within one working day.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
     <link rel="icon" href="brand_assets/BYTE FAVICON 2026.png" type="image/png">
+    <link rel="preload" href="fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-submit">
@@ -329,6 +328,7 @@
                             <button type="submit" class="btn btn-submit">Send your request</button>
                             <p id="submit-success" class="form-feedback form-success" hidden>Thanks, we've received your request. You'll hear from Freek within one working day.</p>
                             <p id="submit-error" class="form-feedback form-error" hidden>Something went wrong. Please try again or email us directly at <a href="mailto:info@byte-audioworks.com" style="color:inherit;text-decoration:underline;">info@byte-audioworks.com</a>.</p>
+                            <p class="note form-privacy">We only use your details to respond to your request. See our <a href="legal.html">Privacy Policy</a>.</p>
                         </div>
 
                     </form>
@@ -351,12 +351,16 @@
                     <a href="index.html#about">About</a>
                     <a href="index.html#prices">Prices</a>
                     <a href="index.html#coaching">Coaching</a>
+                    <a href="index.html#faq">FAQ</a>
                     <a href="index.html#contact">Contact</a>
                 </nav>
             </div>
             <div class="footer-bottom">
-                <p class="footer-copy">&copy; 2026 Byte Audioworks. All rights reserved.</p>
-                <a href="mailto:info@byte-audioworks.com" class="footer-email">info@byte-audioworks.com</a>
+                <div class="footer-legal">
+                    <p class="footer-copy">&copy; 2026 Byte BV. All rights reserved.</p>
+                    <a href="mailto:info@byte-audioworks.com" class="footer-email">info@byte-audioworks.com</a>
+                </div>
+                <a href="legal.html" class="footer-email footer-privacy">Privacy Policy</a>
             </div>
         </div>
     </footer>

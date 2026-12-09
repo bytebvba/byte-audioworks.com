@@ -2,6 +2,40 @@
    BYTE AUDIOWORKS — style.css
    ========================================================== */
 
+/* Self-hosted fonts (Latin subset, official files from @fontsource, SIL OFL — see fonts/).
+   DM Sans is the variable file with weight + optical-size axes, the same font Google
+   Fonts served before, so the text renders identically at every size. */
+@font-face {
+    font-family: 'Rajdhani';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('fonts/rajdhani-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Rajdhani';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('fonts/rajdhani-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'DM Sans';
+    font-style: normal;
+    font-weight: 100 1000;           /* used: 300, 400, 500 */
+    font-display: swap;
+    src: url('fonts/dm-sans-latin-opsz-normal.woff2') format('woff2-variations'),
+         url('fonts/dm-sans-latin-opsz-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'DM Sans';
+    font-style: italic;
+    font-weight: 100 1000;           /* used: 400 */
+    font-display: swap;
+    src: url('fonts/dm-sans-latin-opsz-italic.woff2') format('woff2-variations'),
+         url('fonts/dm-sans-latin-opsz-italic.woff2') format('woff2');
+}
+
 /* Custom Properties */
 :root {
     --bg:         #0D0D0F;
@@ -745,6 +779,58 @@ section { padding: var(--section-pad) 0; }
 }
 
 .reference-card:hover { background: #201f28; }
+/* Fill an incomplete last row so the grid never shows an empty cell */
+.references-grid > .reference-card:last-child:nth-child(3n+2) { grid-column: span 2; }
+
+/* Reference photo: the artist in greyscale, very dim, anchored bottom-right at the
+   full height of the card, fading softly into the card on its left side. Set per card
+   with --ref-photo (image url) and --ref-ratio (width / height of the image). */
+.reference-card--photo,
+.reference-card--logo {
+    position: relative;
+    isolation: isolate;               /* keeps the image layer above the card background */
+    overflow: hidden;
+}
+
+.reference-card--photo::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    height: 100%;
+    aspect-ratio: var(--ref-ratio, 1);
+    max-width: 100%;
+    background: var(--ref-photo) right bottom / contain no-repeat;
+    filter: grayscale(1);
+    opacity: 0.108;                   /* 0.12 x 0.9 */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Reference logo: small and dimmer than the photos, bottom-right, inset by the card
+   padding. It lives in the footer row (which is tall enough to hold it), so it sits
+   beside the name and can never end up under the quote text. */
+.reference-card--logo footer {
+    position: relative;
+    min-height: 4.5rem;               /* ~35% of a typical card height */
+    display: flex;
+    align-items: flex-end;
+}
+
+.reference-card--logo footer::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--ref-photo) right bottom / contain no-repeat;
+    opacity: 0.07;
+    z-index: -1;
+    pointer-events: none;
+}
 
 /* "Show more references" toggle — mobile only (see mobile block) */
 .references-more { display: none; }
@@ -824,6 +910,13 @@ section { padding: var(--section-pad) 0; }
 .prices-note {
     text-align: center;
     margin-top: var(--sp-sm);
+}
+
+/* Small print (VAT / payment terms): smaller and quieter than a regular .note */
+.prices-note--fine.note {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #4A4855;                   /* #5E5C6B dimmed 30% toward the section's --surface */
 }
 
 /* ==========================================================
@@ -971,7 +1064,6 @@ section { padding: var(--section-pad) 0; }
     }
 }
 
-
 .cta-buttons {
     display: flex;
     gap: var(--sp-md);
@@ -1019,14 +1111,18 @@ section { padding: var(--section-pad) 0; }
     margin-bottom: var(--sp-lg);
 }
 
-.contact-faq-note a {
+.contact-faq-note a,
+.form-privacy a,
+.legal-content a {
     color: var(--muted);
     text-decoration: underline;
     text-underline-offset: 2px;
     transition: color 0.2s ease;
 }
 
-.contact-faq-note a:hover { color: var(--accent); }
+.contact-faq-note a:hover,
+.form-privacy a:hover,
+.legal-content a:hover { color: var(--accent); }
 
 /* Form */
 .contact-form { display: flex; flex-direction: column; gap: var(--sp-md); }
@@ -1055,6 +1151,7 @@ section { padding: var(--section-pad) 0; }
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 300;
+    line-height: 20px;               /* = DM Sans 'normal' at 15px */
     padding: 14px var(--sp-md);
     outline: none;
     resize: vertical;
@@ -1117,12 +1214,14 @@ section { padding: var(--section-pad) 0; }
 
 .footer-bottom {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: var(--sp-md);
     border-top: 0.5px solid var(--border);
     padding-top: var(--sp-lg);
 }
+
+.footer-legal { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 
 .footer-copy {
     font-size: 12px;
@@ -1131,6 +1230,7 @@ section { padding: var(--section-pad) 0; }
 }
 
 .footer-email {
+    display: inline-block;
     font-size: 12px;
     color: var(--body-text);
     letter-spacing: 0.04em;
@@ -1238,6 +1338,8 @@ section { padding: var(--section-pad) 0; }
     .about-layout    { gap: var(--sp-xl); }
 
     .references-grid { grid-template-columns: repeat(2, 1fr); }
+    .references-grid > .reference-card:last-child:nth-child(3n+2) { grid-column: auto; }
+    .references-grid > .reference-card:last-child:nth-child(odd) { grid-column: span 2; }
 }
 
 /* ==========================================================
@@ -1277,12 +1379,13 @@ section { padding: var(--section-pad) 0; }
     .about-photo img      { object-position: center 20%; }
     .featured-quotes-grid { grid-template-columns: 1fr; }
     .references-grid      { grid-template-columns: 1fr; }
+    .references-grid > .reference-card:last-child:nth-child(n) { grid-column: auto; }
     .prices-grid          { grid-template-columns: 1fr; }
     .contact-submit-cta { flex-direction: column; align-items: flex-start; gap: var(--sp-sm); }
     .form-row             { grid-template-columns: 1fr; }
 
     .footer-top     { flex-direction: column; align-items: flex-start; }
-    .footer-bottom  { flex-direction: column; align-items: flex-start; }
+    .footer-bottom  { flex-direction: column; align-items: flex-start; gap: var(--sp-sm); }
     .footer-nav     { gap: var(--sp-lg); }
 }
 
@@ -1301,7 +1404,8 @@ section { padding: var(--section-pad) 0; }
    ========================================================== */
 
 /* Nav is always solid on the submit page (no full-height hero) */
-.page-submit #site-nav {
+.page-submit #site-nav,
+.page-legal #site-nav {
     background: var(--bg);
     border-bottom-color: var(--border);
 }
@@ -1311,17 +1415,20 @@ section { padding: var(--section-pad) 0; }
     color: var(--accent) !important;
 }
 
-.section-submit {
+.section-submit,
+.section-legal {
     padding-top: var(--section-pad);
     padding-bottom: var(--section-pad);
     background: var(--bg);
 }
 
-.submit-layout { max-width: 760px; }
+.submit-layout,
+.legal-layout { max-width: 760px; }
 
 .submit-header { margin-bottom: 0; }
 
-.submit-headline {
+.submit-headline,
+.legal-headline {
     font-size: clamp(28px, 4vw, 46px);
     margin-top: var(--sp-md);
     margin-bottom: var(--sp-lg);
@@ -1369,6 +1476,7 @@ section { padding: var(--section-pad) 0; }
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 300;
+    line-height: 20px;               /* = DM Sans 'normal' at 15px; fixed so the height never depends on font-load timing */
     padding: 14px 40px 14px var(--sp-md);
     width: 100%;
     outline: none;
@@ -1730,7 +1838,8 @@ section { padding: var(--section-pad) 0; }
     .course-hero-headline { font-size: clamp(24px, 7.2vw, 40px); }
     h2,
     .section-headline,
-    .submit-headline      { font-size: clamp(20px, 6.4vw, 28px); }
+    .submit-headline,
+    .legal-headline       { font-size: clamp(20px, 6.4vw, 28px); }
     h3                    { font-size: 19px; }
 
     /* Anchor landing: the label sits below the fixed nav with the same gap
@@ -1740,7 +1849,8 @@ section { padding: var(--section-pad) 0; }
     }
 
     /* Submit page: same landing as the anchors — label 16px below the nav */
-    .section-submit { padding-top: calc(var(--nav-h) + var(--sp-md)); }
+    .section-submit,
+    .section-legal  { padding-top: calc(var(--nav-h) + var(--sp-md)); }
 
     /* Paragraph text: calmer than desktop, between the old --muted and --body-text */
     :root { --muted: #A3A1B0; }
@@ -1818,3 +1928,17 @@ section { padding: var(--section-pad) 0; }
     /* Coaching CTA: a normal button, not a full-width bar */
     .coaching-sidebar .btn { align-self: flex-start; }
 }
+
+/* ==========================================================
+   LEGAL PAGE (privacy policy) — compact: text-only page, no large section gaps
+   ========================================================== */
+.section-legal { padding-bottom: var(--sp-2xl); }
+.legal-layout .legal-headline { margin-bottom: 0; }
+.legal-group { margin-top: var(--sp-xl); }
+.legal-group > .sub-label { margin-bottom: var(--sp-sm); }
+.legal-details p { margin: 0; }
+.legal-group > .note { margin-bottom: 0; }
+.legal-block { margin-top: var(--sp-lg); }
+.legal-block h3 { margin-bottom: var(--sp-sm); }
+.legal-block > * + * { margin-top: var(--sp-sm); }
+.legal-block > h3 + * { margin-top: 0; }

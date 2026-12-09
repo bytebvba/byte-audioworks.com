@@ -1,0 +1,41 @@
+Privacy Policy
+
+COMPANY DETAILS
+Byte BV
+Beerse, Belgium
+VAT: BE0524715560
+info@byte-audioworks.com
+
+PRIVACY POLICY
+Last updated: 09-12-26
+
+Who we are
+Byte BV (Byte Audioworks) is responsible for the personal data collected through this website. You can reach us at info@byte-audioworks.com or at the address above.
+
+What we collect
+When you use the contact form, we receive your name, email address, subject and message.
+When you submit a track, we receive your name, email address, the service you request, track details, reference tracks, notes, the link to your files, and your billing details: company, VAT number and address.
+We don't collect anything else. This website doesn't use tracking cookies, analytics or advertising tools.
+
+Why we use it
+We use your details only to respond to your request, prepare and carry out the work you ask for, and send invoices. The legal basis is taking steps at your request before entering into an agreement, carrying out that agreement, and our legal obligations for accounting and invoicing.
+
+Your files
+Files you share through a link (such as WeTransfer, Dropbox or Google Drive) are downloaded only to work on your project. We don't share your music with anyone outside the project without your permission.
+
+Who processes your data
+We use a few trusted services to run this website and handle your request:
+Vercel (website hosting)
+Resend (sending the emails from our forms)
+Combell (our mailbox)
+Some of these services may store data outside the EU. In that case, they use the safeguards required under EU law. We never sell your data or use it for marketing without your consent.
+
+How long we keep it
+Requests that don't lead to a project are deleted within [12 months]. Details related to a project and invoices are kept as long as Belgian accounting law requires.
+
+Your rights
+You can ask to see, correct or delete your data, to limit or object to its use, or to receive a copy of it. Send your request to info@byte-audioworks.com and we'll respond within one month.
+If you think we handle your data incorrectly, you can file a complaint with the Belgian Data Protection Authority (Gegevensbeschermingsautoriteit), www.dataprotectionauthority.be.
+
+Cookies
+This website doesn't place tracking or analytics cookies, so there's no cookie banner. If that changes, we'll ask for your consent first and update this page.
