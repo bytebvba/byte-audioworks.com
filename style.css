@@ -1280,6 +1280,9 @@ section { padding: var(--section-pad) 0; }
 
 .footer-email:hover { color: var(--accent); }
 
+/* Bottom row right: Privacy Policy · Terms */
+.footer-links { display: flex; gap: calc(var(--sp-lg) + 3.6 * var(--fu)); }
+
 /* All sections get scroll-margin-top: 0 so that when anchor-scrolled the section
    top sits behind the fixed nav (72px). The 120px section padding then leaves
    48px of visible breathing room below the nav bar — matching the Submit page. */
