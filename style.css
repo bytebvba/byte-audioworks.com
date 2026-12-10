@@ -120,7 +120,7 @@ p  { color: var(--muted); font-size: 16px; line-height: 1.7; }
 
 .section-label {
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 12px;                  /* 20% bigger than the original 10px */
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.14em;
@@ -565,7 +565,7 @@ section { padding: var(--section-pad) 0; }
     padding: var(--sp-lg);
     display: grid;
     grid-template-rows: subgrid;
-    grid-row: span 5;
+    grid-row: span 4;
     align-items: start;
     position: relative;
     transition: background 0.2s ease;
@@ -595,7 +595,7 @@ section { padding: var(--section-pad) 0; }
 
 .card-btn { align-self: flex-start; margin-top: auto; }
 
-.service-card .card-btn { align-self: start; margin-top: var(--sp-md); grid-row: 5; }
+.service-card .card-btn { align-self: start; margin-top: var(--sp-md); grid-row: 4; }
 
 /* Remove bottom border from last-row service cards */
 .services-grid > :nth-last-child(-n+2) { border-bottom: none; }
@@ -1288,7 +1288,7 @@ section { padding: var(--section-pad) 0; }
 /* All sections get scroll-margin-top: 0 so that when anchor-scrolled the section
    top sits behind the fixed nav (72px). The 120px section padding then leaves
    48px of visible breathing room below the nav bar — matching the Submit page. */
-#hero, #services, #coaching, #about, #clients, #prices, #faq, #contact {
+#hero, #services, #mentoring, #about, #clients, #prices, #faq, #contact {
     scroll-margin-top: 0;
 }
 
@@ -1896,7 +1896,7 @@ section { padding: var(--section-pad) 0; }
 
     /* Anchor landing: the label sits below the fixed nav with the same gap
        above it as between the label and the heading (--sp-md). */
-    #services, #coaching, #about, #clients, #prices, #faq, #contact {
+    #services, #mentoring, #about, #clients, #prices, #faq, #contact {
         scroll-margin-top: calc(var(--nav-h) + var(--sp-md) - var(--section-pad));
     }
 
