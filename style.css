@@ -195,12 +195,24 @@ section { padding: var(--section-pad) 0; }
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--muted);
-    background: var(--surface);
-    border: 0.5px solid #373445;      /* var(--border) #2A2835 made 30% brighter, buttons only */
     padding: 14px 28px;
     transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     white-space: nowrap;
+    /* Gold button (every .btn except card buttons): 1px gold outline (0.5px border +
+       0.5px inset ring, so it has the exact size of the card buttons), gold text,
+       transparent; fills gold with dark text on hover/focus. */
+    color: var(--accent);
+    background: transparent;
+    border: 0.5px solid var(--accent);
+    box-shadow: inset 0 0 0 0.5px var(--accent);
+}
+
+.btn:hover,
+.btn:focus-visible {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+    outline: none;
 }
 
 .btn--hero {
@@ -208,28 +220,19 @@ section { padding: var(--section-pad) 0; }
     font-size: 13px;
 }
 
-/* Secondary (default .btn): dark button; outline and text turn gold on hover/focus */
-.btn:hover,
-.btn:focus-visible {
-    border-color: var(--accent);
-    color: var(--accent);
-    outline: none;
+/* Card buttons (service and price cards): the dark style; outline and text turn
+   gold on hover/focus, background stays dark. */
+.btn.card-btn {
+    color: var(--muted);
+    background: var(--surface);
+    border-color: #373445;            /* var(--border) #2A2835 made 30% brighter */
+    box-shadow: none;
 }
 
-/* Primary (.btn--primary): the one main action per section.
-   1px gold outline (0.5px border + 0.5px inset ring, so the button keeps the exact
-   size of the secondary style), gold text, transparent; fills gold on hover/focus. */
-.btn--primary {
+.btn.card-btn:hover,
+.btn.card-btn:focus-visible {
     color: var(--accent);
-    background: transparent;
-    border-color: var(--accent);
-    box-shadow: inset 0 0 0 0.5px var(--accent);
-}
-
-.btn--primary:hover,
-.btn--primary:focus-visible {
-    color: var(--bg);
-    background: var(--accent);
+    background: var(--surface);
     border-color: var(--accent);
 }
 
@@ -285,6 +288,10 @@ section { padding: var(--section-pad) 0; }
 
 .nav-links a:hover { color: var(--accent); }
 
+/* "Submit a Track" in the top menu: gold, lighter on hover */
+.nav-links a.nav-link-cta { color: var(--accent); }
+.nav-links a.nav-link-cta:hover { color: #DCC7A6; }
+
 /* Coming-soon nav items (Course, Shop) */
 .nav-item-soon { position: relative; }
 
@@ -294,7 +301,8 @@ section { padding: var(--section-pad) 0; }
 }
 
 .nav-soon-link {
-    opacity: 0.35;
+    /* dim the text itself (not the element), so the tooltip below stays fully readable */
+    color: color-mix(in srgb, var(--body-text) 35%, transparent);
     cursor: default;
     pointer-events: none;
 }
@@ -302,7 +310,7 @@ section { padding: var(--section-pad) 0; }
 .nav-soon-link::after {
     content: attr(data-tooltip);
     position: absolute;
-    bottom: calc(100% + 8px);
+    top: calc(100% + 8px);            /* below the item: above it, it got cut off by the top of the screen */
     left: 50%;
     transform: translateX(-50%);
     background: var(--surface);
