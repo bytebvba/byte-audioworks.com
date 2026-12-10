@@ -470,7 +470,7 @@ section { padding: var(--section-pad) 0; }
 }
 
 .hero-body {
-    max-width: 580px;
+    max-width: 606px;                 /* first sentence (~600px) fits on one line; phones are narrower anyway */
     margin-bottom: var(--sp-xl);
 }
 
