@@ -1122,19 +1122,18 @@ section { padding: var(--section-pad) 0; }
 
 .section-contact .section-intro { margin-bottom: 0; }
 
-/* "Looking to submit a track…" line, directly under the FAQ sentence; the same
-   48px gap to the form as the old bar had. */
-.contact-submit-note { margin-bottom: var(--sp-xl); }
+/* Contact intro: two paragraphs in the normal body text style. Gold links, no
+   underline; on hover only slightly brighter. 48px gap to the form. */
+.section-contact .contact-intro { text-wrap: pretty; }   /* no single word on the last line */
+.section-contact .contact-intro + .contact-intro { margin-top: var(--sp-md); margin-bottom: var(--sp-xl); }
 
-.contact-submit-note a {
+.contact-intro a {
     color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 3px;
-    transition: text-decoration-color 0.2s ease;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-.contact-submit-note a:hover { text-decoration-color: currentColor; }
+.contact-intro a:hover { color: #DCC7A6; }
 
 
 .contact-email-note {
@@ -1150,11 +1149,6 @@ section { padding: var(--section-pad) 0; }
 
 .contact-email:hover { color: var(--accent); }
 
-.contact-faq-note {
-    margin-top: var(--sp-sm);
-}
-
-.contact-faq-note a,
 .form-privacy a,
 .legal-content a {
     color: var(--muted);
@@ -1163,7 +1157,6 @@ section { padding: var(--section-pad) 0; }
     transition: color 0.2s ease;
 }
 
-.contact-faq-note a:hover,
 .form-privacy a:hover,
 .legal-content a:hover { color: var(--accent); }
 
