@@ -288,10 +288,6 @@ section { padding: var(--section-pad) 0; }
 
 .nav-links a:hover { color: var(--accent); }
 
-/* "Submit a Track" in the top menu: gold, lighter on hover */
-.nav-links a.nav-link-cta { color: var(--accent); }
-.nav-links a.nav-link-cta:hover { color: #DCC7A6; }
-
 /* Coming-soon nav items (Course, Shop) */
 .nav-item-soon { position: relative; }
 
@@ -301,32 +297,12 @@ section { padding: var(--section-pad) 0; }
 }
 
 .nav-soon-link {
-    /* dim the text itself (not the element), so the tooltip below stays fully readable */
+    /* not clickable, no hover effect, no tooltip: just dimmed text */
     color: color-mix(in srgb, var(--body-text) 35%, transparent);
     cursor: default;
     pointer-events: none;
 }
 
-.nav-soon-link::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    top: calc(100% + 8px);            /* below the item: above it, it got cut off by the top of the screen */
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    color: var(--body-text);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    padding: 6px 12px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
-}
-
-.nav-item-soon:hover .nav-soon-link::after { opacity: 1; }
 
 /* Hamburger */
 .nav-toggle {
