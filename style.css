@@ -516,7 +516,7 @@ section { padding: var(--section-pad) 0; }
     gap: var(--sp-xl);
     white-space: nowrap;
     width: max-content;
-    animation: ticker 54s linear infinite;
+    animation: ticker 67.5s linear infinite;      /* 20% slower than 54s */
 }
 
 .clients-strip:hover .clients-track { animation-play-state: paused; }
@@ -1963,7 +1963,7 @@ section { padding: var(--section-pad) 0; }
     .clients-strip::before { left: 0;  background: linear-gradient(to right, var(--bg), transparent); }
     .clients-strip::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
 
-    .clients-track      { animation-duration: 90s; }
+    .clients-track      { animation-duration: 112.5s; }   /* 20% slower than 90s */
     .clients-track span { color: #6E6E6E; }
 
     /* Dropdown menu: 20% less space between items (48px → 38.4px) */
